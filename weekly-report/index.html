@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101114">
+  <title>Отчёт за неделю</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 100%/1.5 "Segoe UI", system-ui, sans-serif;
+      --paper: #101114;
+      --surface: #191b20;
+      --ink: #f5f3ed;
+      --muted: #b7b7bf;
+      --accent: #efc982;
+      --line: #34363f;
+      --tint: #3d3326;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(69rem, calc(100% - 3rem)); margin-inline: auto; }
+    .header {
+      position: fixed;
+      z-index: 2;
+      top: 0;
+      inset-inline: 0;
+      background: var(--paper);
+      transition: transform .24s ease, visibility .24s;
+    }
+    body.scrolled:not(.presenting) .header {
+      visibility: hidden;
+      transform: translateY(-100%);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 4.5rem;
+      padding-block: .65rem;
+    }
+    .progress {
+      position: fixed;
+      z-index: 3;
+      inset: 0 0 auto;
+      height: .25rem;
+      overflow: hidden;
+      background: var(--line);
+      pointer-events: none;
+      transition: transform .28s ease;
+    }
+    body.scrolled .progress, body.presenting .progress {
+      transform: translateY(calc(100vh - .25rem));
+      transform: translateY(calc(100dvh - .25rem));
+    }
+    .progress-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: left;
+      transform: scaleX(var(--progress, 0));
+      background: var(--accent);
+    }
+    .button {
+      border: 1px solid var(--accent);
+      border-radius: .65rem;
+      padding: .55rem .9rem;
+      background: var(--accent);
+      color: #221805;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+    .button:hover { background: #ffdfa3; }
+    .button.secondary { border-color: var(--line); background: var(--surface); color: var(--ink); }
+    .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .button:disabled { opacity: .45; cursor: default; }
+
+    main { padding-block: 4.5rem 4rem; }
+    .hero {
+      display: grid;
+      align-content: center;
+      min-height: calc(100svh - 4.5rem);
+      padding-block: 2rem 4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: .875rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      font-weight: 750;
+    }
+    h1, h2, p { margin: 0; }
+    h1 {
+      margin-block: .6rem .65rem;
+      font-size: clamp(2.4rem, 9.5vw, 7.7rem);
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+    .creative-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+    .creative-group h3 { margin: 0 0 .7rem; font-size: 1.1rem; }
+    .creative-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+    }
+    .creative {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: var(--surface);
+    }
+    .creative video {
+      display: block;
+      width: 100%;
+      max-height: 55svh;
+      aspect-ratio: 9 / 16;
+      background: #131417;
+      object-fit: contain;
+    }
+    .section { margin-top: 3rem; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .8rem 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.45rem); line-height: 1.1; letter-spacing: -.055em; }
+    .control {
+      padding: .4rem .1rem;
+      color: var(--accent);
+      background: transparent;
+      border: 0;
+      font-size: .9rem;
+      text-decoration: underline;
+      text-underline-offset: .18em;
+    }
+    .items { display: grid; gap: .65rem; }
+    details, .plan {
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: var(--surface);
+    }
+    details:hover, details[open] { border-color: #887348; }
+    summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 2rem;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      font-weight: 650;
+      cursor: pointer;
+      list-style: none;
+      border-radius: .85rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .toggle {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .toggle::before, .toggle::after {
+      content: "";
+      grid-area: 1 / 1;
+      width: .75rem;
+      height: 2px;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    .toggle::after { transform: rotate(90deg); transition: transform .18s ease; }
+    details[open] .toggle::after { transform: rotate(0); }
+    .detail { padding: .2rem 1.2rem 1.25rem; color: var(--muted); max-width: 70ch; }
+    .detail p + p { margin-top: .55rem; }
+    .detail strong { color: var(--ink); font-weight: 650; }
+    .plan { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
+    .plan li + li { margin-top: .65rem; }
+    .plan li::marker { color: var(--accent); }
+    .presentation-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 2rem;
+    }
+    .counter { min-width: 5rem; text-align: center; color: var(--muted); }
+    .presenting main { padding-top: 5rem; }
+    .presenting .hero { min-height: min(60svh, 36rem); border: 0; }
+    .presenting .section { margin-top: 0; }
+    .presenting h2 { font-size: clamp(2.1rem, 6vw, 4rem); }
+    .presenting summary, .presenting .detail, .presenting .plan { font-size: clamp(1rem, 2.3vw, 1.4rem); }
+    .slide-enter { animation: enter .23s ease-out; }
+    @keyframes enter {
+      from { opacity: .25; transform: translateY(.45rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 44rem) {
+      .creative-groups { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 29rem) {
+      .wrap { width: calc(100% - 1.5rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <button class="button" type="button" id="present" aria-pressed="false" hidden>Режим показа</button>
+    </div>
+  </header>
+  <div class="progress" id="progress" role="progressbar" aria-label="Прогресс чтения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+    <span class="progress-fill"></span>
+  </div>
+
+  <main class="wrap">
+    <!-- Для нового отчёта обновите дату, заголовки задач и содержание разделов. -->
+    <section class="hero" id="overview" aria-labelledby="report-title">
+      <p class="eyebrow">Отчёт за неделю</p>
+      <h1 id="report-title" tabindex="-1"><time datetime="2026-12-07">7</time>–<time datetime="2026-12-13">13 декабря</time></h1>
+    </section>
+
+    <section class="section" id="videos" aria-labelledby="video-title">
+      <div class="section-heading">
+        <h2 id="video-title" tabindex="-1">Видеокреативы в объявлениях</h2>
+      </div>
+      <div class="creative-groups">
+        <div class="creative-group">
+          <h3>Кухни</h3>
+          <div class="creative-grid">
+            <figure class="creative">
+              <video controls playsinline preload="metadata" aria-label="Кухни на фиолетовом фоне" src="media/kitchen-violet.mp4"></video>
+            </figure>
+            <figure class="creative">
+              <video controls playsinline preload="metadata" aria-label="Кухни с неоновой подсветкой" src="media/kitchen-neon.webm"></video>
+            </figure>
+          </div>
+        </div>
+        <div class="creative-group">
+          <h3>Шкафы</h3>
+          <div class="creative-grid">
+            <figure class="creative">
+              <video controls playsinline preload="metadata" aria-label="Тёмный шкаф-купе" src="media/wardrobe-dark.mp4"></video>
+            </figure>
+            <figure class="creative">
+              <video controls playsinline preload="metadata" aria-label="Светлый угловой шкаф" src="media/wardrobe-white.mp4"></video>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="done" aria-labelledby="done-title">
+      <div class="section-heading">
+        <h2 id="done-title" tabindex="-1">Что сделали</h2>
+        <button class="control" type="button" id="toggle-results" aria-controls="results" hidden>Раскрыть всё</button>
+      </div>
+      <div class="items" id="results">
+        <details>
+          <summary>Главный результат недели<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="detail">
+            <p><strong>Сделано.</strong> Здесь будет главная завершённая задача и её результат.</p>
+            <p><strong>Подтверждение.</strong> Здесь можно добавить цифру, ссылку или короткое пояснение.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Другие завершённые задачи<span class="toggle" aria-hidden="true"></span></summary>
+          <p class="detail">Добавьте остальные задачи, которые стоит упомянуть на собрании.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="discussion" aria-labelledby="discussion-title">
+      <div class="section-heading">
+        <h2 id="discussion-title" tabindex="-1">Что обсудить</h2>
+      </div>
+      <details>
+        <summary>Вопросы к команде<span class="toggle" aria-hidden="true"></span></summary>
+        <p class="detail">Добавьте вопросы, по которым на собрании нужно принять решение.</p>
+      </details>
+    </section>
+
+    <section class="section" id="next" aria-labelledby="next-title">
+      <div class="section-heading">
+        <h2 id="next-title" tabindex="-1">Что дальше</h2>
+      </div>
+      <ul class="plan">
+        <li>Добавьте приоритет на следующую неделю.</li>
+        <li>Укажите ответственного и срок по каждой задаче.</li>
+      </ul>
+    </section>
+
+    <div class="presentation-tools" id="presentation-tools" aria-label="Управление показом" hidden>
+      <button class="button secondary" type="button" id="previous">Назад</button>
+      <span class="counter" id="counter" aria-live="polite"></span>
+      <button class="button secondary" type="button" id="next-slide">Далее</button>
+    </div>
+  </main>
+  <script>
+    const results = [...document.querySelectorAll('#results details')];
+    const toggleResults = document.querySelector('#toggle-results');
+    const slides = [...document.querySelectorAll('main > section')];
+    const present = document.querySelector('#present');
+    const tools = document.querySelector('#presentation-tools');
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next-slide');
+    const counter = document.querySelector('#counter');
+    const progress = document.querySelector('#progress');
+    let activeSlide = 0;
+
+    function updateProgress() {
+      const scroller = document.scrollingElement;
+      const distance = scroller.scrollHeight - scroller.clientHeight;
+      const fraction = tools.hidden
+        ? Math.min(1, Math.max(0, scroller.scrollTop / Math.max(distance, 1)))
+        : (activeSlide + 1) / slides.length;
+      document.body.classList.toggle('scrolled', scroller.scrollTop > 24);
+      progress.style.setProperty('--progress', fraction);
+      progress.setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
+    }
+
+    function updateResultsLabel() {
+      toggleResults.textContent = results.every(result => result.open) ? 'Свернуть всё' : 'Раскрыть всё';
+    }
+
+    toggleResults.hidden = results.length < 2;
+    updateResultsLabel();
+    toggleResults.addEventListener('click', () => {
+      const open = !results.every(result => result.open);
+      results.forEach(result => { result.open = open; });
+      updateResultsLabel();
+    });
+    results.forEach(result => result.addEventListener('toggle', () => {
+      updateResultsLabel();
+      updateProgress();
+    }));
+
+    function showSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      activeSlide = index;
+      slides.forEach((slide, position) => {
+        slide.hidden = position !== index;
+        if (slide.hidden) slide.querySelectorAll('video').forEach(video => video.pause());
+        slide.classList.toggle('slide-enter', position === index);
+      });
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      counter.textContent = `${index + 1} из ${slides.length}`;
+      window.scrollTo(0, 0);
+      slides[index].querySelector('h1, h2').focus({ preventScroll: true });
+      updateProgress();
+    }
+
+    function setPresentation(enabled) {
+      document.body.classList.toggle('presenting', enabled);
+      present.setAttribute('aria-pressed', String(enabled));
+      present.textContent = enabled ? 'Завершить показ' : 'Режим показа';
+      progress.setAttribute('aria-label', enabled ? 'Прогресс показа' : 'Прогресс чтения');
+      tools.hidden = !enabled;
+
+      if (enabled) {
+        showSlide(0);
+        return;
+      }
+
+      slides.forEach(slide => {
+        slide.hidden = false;
+        slide.classList.remove('slide-enter');
+      });
+      slides[activeSlide].scrollIntoView();
+      slides[activeSlide].querySelector('h1, h2').focus({ preventScroll: true });
+      updateProgress();
+    }
+
+    present.hidden = false;
+    progress.hidden = false;
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    present.addEventListener('click', () => setPresentation(tools.hidden));
+    previous.addEventListener('click', () => showSlide(activeSlide - 1));
+    next.addEventListener('click', () => showSlide(activeSlide + 1));
+    document.addEventListener('keydown', event => {
+      if (tools.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'Escape') setPresentation(false);
+      if (!event.target.closest('video') && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        event.preventDefault();
+        showSlide(activeSlide + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+  </script>
+</body>
+</html>
