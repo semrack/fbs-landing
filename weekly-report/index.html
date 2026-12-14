@@ -279,7 +279,52 @@
       height: .66rem;
       background: var(--accent);
     }
-    .headline-outputs details { position: relative; border-color: #726044; }
+    .headline-output {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: .75rem;
+      min-width: 0;
+      height: 16.125rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid #726044;
+      border-radius: .9rem;
+      background: var(--surface);
+    }
+    .headline-output h3 { margin: 0; font-size: 1rem; }
+    .headline-bank {
+      overflow: auto;
+      scrollbar-color: #8d7449 var(--surface);
+      scrollbar-gutter: stable;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .headline-bank { overscroll-behavior-y: contain; }
+    }
+    .headline-bank table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+    .headline-bank th, .headline-bank td {
+      padding: .5rem .65rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .headline-bank th {
+      position: sticky;
+      top: 0;
+      background: #28231b;
+      color: var(--accent);
+    }
+    .headline-bank td:last-child, .headline-bank th:last-child { text-align: right; }
+    .headline-bank tr:last-child td { border-bottom: 0; }
+    .headline-screenshot {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: #101114;
+      cursor: zoom-in;
+    }
+    .headline-screenshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .plan { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
     .plan li + li { margin-top: .65rem; }
     .plan li::marker { color: var(--accent); }
@@ -402,19 +447,34 @@
       </ol>
       <div class="headline-outputs" aria-label="Результат по запросу">
         <p>Что нужно на выходе?</p>
-        <details>
-          <summary>Банк заголовков<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="detail">Возвращает уникальные варианты в чате или файле. Полный банк сохраняет в UTF-8 по одному заголовку на строку, от длинных к коротким.</div>
-        </details>
-        <details>
-          <summary>
-            Применение в объявлениях
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="detail">
-            <strong>Подбирает до 7 заголовков на объявление.</strong> По запросу дополняет свободные позиции, заменяет набор или меняет состав и порядок между объявлениями. Сохраняет исходное состояние, проверяет первую запись через API, затем сверяет все затронутые объявления и фиксирует правки в журнале.
+        <section class="headline-output" aria-labelledby="headline-bank-title">
+          <h3 id="headline-bank-title">Банк заголовков</h3>
+          <div class="headline-bank" role="region" aria-label="Примеры сгенерированных заголовков" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Заголовок</th><th scope="col">Знаков</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Кухня в Тюмени. Скидка до 20% при заказе на нашем сайте!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени. Мойка в подарок. Проект в 2D и 3D - 0 ₽!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени. Гарантия 24 месяца. Дизайн-проект - 0 ₽!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени на заказ под ключ. Выезд замерщика - 0 ₽!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени. Дизайн-проект - 0 ₽. Консультация - 0 ₽!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени. Доставка кухни - 0 ₽. Своё производство!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени. Проект в 2D и 3D - 0 ₽. Производим сами!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени на заказ под ключ. 3D-проект кухни - 0 ₽!</td><td>56</td></tr>
+                <tr><td>Кухонный гарнитур в Тюмени на заказ. Гарантия 24 месяца!</td><td>56</td></tr>
+                <tr><td>Кухня в Тюмени. Дизайн-проект - 0 ₽. От 21 рабочего дня!</td><td>56</td></tr>
+              </tbody>
+            </table>
           </div>
-        </details>
+        </section>
+        <section class="headline-output" aria-labelledby="headline-screenshot-title">
+          <h3 id="headline-screenshot-title">Пример в объявлениях</h3>
+          <a class="headline-screenshot" href="media/headlines-in-ads.png" target="_blank" rel="noopener" aria-label="Открыть скриншот заголовков в полном размере">
+            <img src="media/headlines-in-ads.png" alt="Семь заголовков для кухонь в Туле в редакторе объявления Яндекс Директа" width="718" height="624" loading="lazy">
+          </a>
+        </section>
       </div>
     </section>
 
