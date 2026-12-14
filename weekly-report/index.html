@@ -343,6 +343,35 @@
     .hypothesis-stats { margin: 1.25rem 0 0; }
     .hypothesis-stats figcaption { margin-bottom: .6rem; color: var(--muted); font-size: .9rem; }
     .hypothesis-stats img { height: auto; }
+    .feed-intro { max-width: 67ch; margin-bottom: 1.1rem; color: var(--muted); }
+    .feed-preview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+      padding: clamp(.85rem, 3vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: radial-gradient(ellipse at 85% 0%, #503329, transparent 62%), var(--surface);
+    }
+    .feed-variant { min-width: 0; margin: 0; }
+    .feed-variant figcaption {
+      margin-bottom: .55rem;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 650;
+    }
+    .feed-ad {
+      overflow: hidden;
+      border: 1px solid #d6cdbd;
+      border-radius: .8rem;
+      background: #f7f2e9;
+      color: #24211f;
+    }
+    .feed-ad img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #d3c9b9; }
+    .feed-ad-copy { padding: .8rem 1rem 1rem; }
+    .feed-ad-label { color: #61584e; font-size: .85rem; }
+    .feed-ad h3 { margin: .25rem 0 0; font-size: clamp(1.05rem, 2.5vw, 1.55rem); line-height: 1.2; }
+    .feed-note { margin-top: .75rem; color: var(--muted); font-size: .9rem; }
     .plan { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
     .plan li + li { margin-top: .65rem; }
     .plan li::marker { color: var(--accent); }
@@ -368,6 +397,7 @@
     @media (max-width: 44rem) {
       .creative-group, .creative-grid { grid-template-columns: minmax(0, 1fr); }
       .creative-grid { max-inline-size: none; }
+      .feed-preview { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 52rem) {
       .headline-flow, .headline-outputs { grid-template-columns: minmax(0, 1fr); }
@@ -517,6 +547,36 @@
           </a>
         </figure>
       </div>
+    </section>
+
+    <section class="section" id="feed-emoji" aria-labelledby="feed-emoji-title">
+      <div class="section-heading">
+        <h2 id="feed-emoji-title" tabindex="-1">Тест эмодзи 🔥 в товарном фиде</h2>
+      </div>
+      <p class="feed-intro">Гипотеза: если огонёк из названия товара попадёт в заголовок объявления, карточка станет заметнее.</p>
+      <div class="feed-preview" aria-label="Макет товарного объявления в двух вариантах">
+        <figure class="feed-variant">
+          <figcaption>Без эмодзи</figcaption>
+          <div class="feed-ad">
+            <img src="media/feed-kitchen.png" alt="Современная угловая кухня со светлыми фасадами" width="1672" height="941" loading="lazy">
+            <div class="feed-ad-copy">
+              <p class="feed-ad-label">Макет объявления</p>
+              <h3>Кухня на заказ</h3>
+            </div>
+          </div>
+        </figure>
+        <figure class="feed-variant">
+          <figcaption>С эмодзи из фида</figcaption>
+          <div class="feed-ad">
+            <img src="media/feed-kitchen.png" alt="Та же угловая кухня в карточке с эмодзи" width="1672" height="941" loading="lazy">
+            <div class="feed-ad-copy">
+              <p class="feed-ad-label">Макет объявления</p>
+              <h3>🔥 Кухня на заказ</h3>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <p class="feed-note">В пилоте Директ принял все 60 карточек фида с эмодзи. Изменение CTR по итогам теста пока не подтверждено.</p>
     </section>
 
     <section class="section" id="done" aria-labelledby="done-title">
