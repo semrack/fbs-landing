@@ -326,6 +326,49 @@
     }
     .headline-screenshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .headline-note { margin-top: .75rem; color: var(--muted); font-size: .9rem; }
+    .hypothesis-panel {
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: radial-gradient(ellipse at top left, #343a29, transparent 70%), var(--surface);
+    }
+    .hypothesis-campaign { color: var(--accent); font-weight: 650; }
+    .hypothesis-question {
+      max-width: 46ch;
+      margin-top: .55rem;
+      font-size: clamp(1.3rem, 3.2vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+    .hypothesis-goal { margin-top: .85rem; color: var(--muted); }
+    .hypothesis-goal strong { color: var(--ink); }
+    .hypothesis-stats { margin: 1.25rem 0 0; }
+    .hypothesis-stats figcaption { margin-bottom: .6rem; color: var(--muted); font-size: .9rem; }
+    .hypothesis-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .55rem;
+      margin: 0 0 .75rem;
+    }
+    .hypothesis-metrics div {
+      display: grid;
+      padding: .65rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: #17191c;
+    }
+    .hypothesis-metrics dt { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+    .hypothesis-metrics dd {
+      grid-row: 1;
+      margin: 0;
+      font-size: clamp(1.15rem, 4vw, 1.85rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .hypothesis-stats img { height: auto; }
+    .hypothesis-check { margin-top: .85rem; color: var(--muted); }
+    .hypothesis-confidence { margin-top: .45rem; color: var(--accent); font-weight: 650; }
     .plan { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
     .plan li + li { margin-top: .65rem; }
     .plan li::marker { color: var(--accent); }
@@ -478,6 +521,30 @@
         </section>
       </div>
       <p class="headline-note">* Требуется доработка, разделение между РСЯ и поиском.</p>
+    </section>
+
+    <section class="section" id="hypothesis" aria-labelledby="hypothesis-title">
+      <div class="section-heading">
+        <h2 id="hypothesis-title" tabindex="-1">Тест гипотезы: обучение на качественной цели</h2>
+      </div>
+      <div class="hypothesis-panel">
+        <p class="hypothesis-campaign">Ханты-Мансийск · Мастер кампаний · № 717214205</p>
+        <p class="hypothesis-question">Поможет ли оптимизация по назначенному замеру получать больше заявок, которые доходят до этого этапа?</p>
+        <p class="hypothesis-goal">Цель для обучения: <strong>«XBM: Назначена дата замера»</strong>.</p>
+        <figure class="hypothesis-stats">
+          <figcaption>Статистика на скриншоте: 8–14 декабря 2026</figcaption>
+          <dl class="hypothesis-metrics">
+            <div><dt>Показы</dt><dd>7&nbsp;815</dd></div>
+            <div><dt>Клики</dt><dd>40</dd></div>
+            <div><dt>Конверсии</dt><dd>0</dd></div>
+          </dl>
+          <a class="headline-screenshot" href="media/measurement-test.png" target="_blank" rel="noopener" aria-label="Открыть скриншот статистики в полном размере">
+            <img src="media/measurement-test.png" alt="График показов и кликов с 8 по 14 декабря. На графике пока нет конверсий." width="1041" height="494" loading="lazy">
+          </a>
+        </figure>
+        <p class="hypothesis-check">Эффект оценим по числу назначенных замеров и стоимости одного замера. На этом снимке конверсий ещё нет.</p>
+        <p class="hypothesis-confidence">Очень верю в эту гипотезу.</p>
+      </div>
     </section>
 
     <section class="section" id="done" aria-labelledby="done-title">
