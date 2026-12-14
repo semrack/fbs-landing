@@ -208,7 +208,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 44rem) {
-      .creative-groups { grid-template-columns: 1fr; }
+      .creative-groups, .creative-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 29rem) {
       .wrap { width: calc(100% - 1.5rem); }
