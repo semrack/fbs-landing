@@ -347,7 +347,7 @@
     .hypothesis-stats figcaption { margin-bottom: .6rem; color: var(--muted); font-size: .9rem; }
     .hypothesis-metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: .55rem;
       margin: 0 0 .75rem;
     }
@@ -544,12 +544,8 @@
         </figure>
         <figure class="hypothesis-stats">
           <figcaption>Метрика · целевые визиты</figcaption>
-          <dl class="hypothesis-metrics">
-            <div><dt>Целевые визиты</dt><dd>59</dd></div>
-            <div><dt>Конверсия</dt><dd>0,60%</dd></div>
-          </dl>
           <a class="headline-screenshot" href="media/measurement-metrika.png" target="_blank" rel="noopener" aria-label="Открыть скриншот Метрики в полном размере">
-            <img src="media/measurement-metrika.png" alt="График целевых визитов по дням в Яндекс Метрике. В выбранном срезе 59 целевых визитов, конверсия 0,60%." width="1663" height="681" loading="lazy">
+            <img src="media/measurement-metrika.png" alt="График целевых визитов по дням и итоговые показатели в Яндекс Метрике" width="1663" height="681" loading="lazy">
           </a>
         </figure>
         <p class="hypothesis-check">Эффект оценим по числу назначенных замеров и стоимости одного замера. В показанном срезе Директа у кампании пока 0 конверсий.</p>
