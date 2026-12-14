@@ -47,16 +47,18 @@
     .progress {
       position: fixed;
       z-index: 3;
-      inset: 0 0 auto;
+      inset: auto 0 0;
       height: .25rem;
       overflow: hidden;
       background: var(--line);
       pointer-events: none;
-      transition: transform .28s ease;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .2s ease, visibility .2s;
     }
-    body.scrolled .progress, body.presenting .progress {
-      transform: translateY(calc(100vh - .25rem));
-      transform: translateY(calc(100dvh - .25rem));
+    .progress.is-visible {
+      visibility: visible;
+      opacity: 1;
     }
     .progress-fill {
       display: block;
@@ -105,14 +107,32 @@
     }
     .creative-groups {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 2fr)) minmax(0, 1fr);
-      gap: 1.4rem;
+      gap: .9rem;
     }
-    .creative-group h3 { margin: 0 0 .7rem; font-size: 1.1rem; }
+    .creative-group {
+      --panel-glow: #4b372a;
+      display: grid;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.4fr);
+      align-items: start;
+      gap: 1rem 2rem;
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: radial-gradient(ellipse at top left, var(--panel-glow), transparent 70%), var(--surface);
+    }
+    .creative-group:nth-child(2) { --panel-glow: #303d4b; }
+    .creative-group:nth-child(3) { --panel-glow: #303e2b; }
+    .creative-group h3 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
     .creative-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .65rem;
+      max-inline-size: 34rem;
+      gap: .75rem;
     }
     .creative {
       margin: 0;
@@ -236,7 +256,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 44rem) {
-      .creative-groups, .creative-grid { grid-template-columns: minmax(0, 1fr); }
+      .creative-group, .creative-grid { grid-template-columns: minmax(0, 1fr); }
+      .creative-grid { max-inline-size: none; }
     }
     @media (max-width: 60rem) {
       .headline-flow { grid-template-columns: minmax(0, 1fr); }
@@ -301,9 +322,11 @@
         </div>
         <div class="creative-group">
           <h3>Земля и право</h3>
-          <figure class="creative">
-            <video controls playsinline preload="metadata" aria-label="Земля и право — земельный юрист" src="media/land-law.mp4"></video>
-          </figure>
+          <div class="creative-grid">
+            <figure class="creative">
+              <video controls playsinline preload="metadata" aria-label="Земля и право — земельный юрист" src="media/land-law.mp4"></video>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -422,7 +445,9 @@
       const fraction = tools.hidden
         ? Math.min(1, Math.max(0, scroller.scrollTop / Math.max(distance, 1)))
         : (activeSlide + 1) / slides.length;
-      document.body.classList.toggle('scrolled', scroller.scrollTop > 24);
+      const scrolled = scroller.scrollTop > 24;
+      document.body.classList.toggle('scrolled', scrolled);
+      progress.classList.toggle('is-visible', tools.hidden ? scrolled : activeSlide > 0);
       progress.style.setProperty('--progress', fraction);
       progress.setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
     }
