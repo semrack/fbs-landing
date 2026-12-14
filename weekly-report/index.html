@@ -209,30 +209,77 @@
     .detail { padding: .2rem 1.2rem 1.25rem; color: var(--muted); max-width: 70ch; }
     .detail p + p { margin-top: .55rem; }
     .detail strong { color: var(--ink); font-weight: 650; }
-    .headline-context { margin-bottom: 1.15rem; color: var(--muted); }
     .headline-flow {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      align-items: start;
-      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
-    .headline-step { position: relative; }
-    .headline-step:not(:last-child)::after {
+    .headline-step {
+      position: relative;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: var(--surface);
+    }
+    .headline-step:not(:last-child)::before {
       content: "";
       position: absolute;
-      top: 2rem;
+      top: 50%;
       left: calc(100% + 1px);
-      width: 1rem;
+      width: 1.25rem;
       height: 1px;
       background: var(--accent);
+    }
+    .headline-step h3 { margin: 0 0 .45rem; color: var(--accent); font-size: 1.08rem; }
+    .headline-step p { color: var(--muted); }
+    .headline-example {
+      display: block;
+      padding: .55rem .65rem;
+      margin-top: .7rem;
+      border-radius: .45rem;
+      background: var(--tint);
+      color: var(--ink);
+      font-size: .9rem;
+    }
+    .headline-step p + p { margin-top: .55rem; }
+    .headline-step strong { color: var(--ink); }
+    .headline-outputs {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.45rem 1.25rem;
+      margin-top: .85rem;
+    }
+    .headline-outputs::before {
+      content: "";
+      position: absolute;
+      inset: 2rem 24% auto;
+      height: .85rem;
+      border: 1px solid var(--accent);
+      border-bottom: 0;
+      border-radius: .4rem .4rem 0 0;
       pointer-events: none;
     }
-    .headline-flow summary { min-height: 7rem; }
-    .headline-label { display: block; color: var(--accent); font-size: .85rem; }
-    .headline-flow .detail { overflow-wrap: anywhere; }
-    .headline-flow .detail ul { margin-block: .6rem 0; padding-inline-start: 1.15rem; }
-    .headline-flow .detail li + li { margin-top: .5rem; }
-    .headline-flow a { color: var(--accent); }
+    .headline-outputs p {
+      position: relative;
+      grid-column: 1 / -1;
+      justify-self: center;
+      color: var(--accent);
+      font-size: .9rem;
+    }
+    .headline-outputs p::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 1px;
+      height: .66rem;
+      background: var(--accent);
+    }
+    .headline-outputs details { position: relative; border-color: #726044; }
     .plan { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
     .plan li + li { margin-top: .65rem; }
     .plan li::marker { color: var(--accent); }
@@ -259,14 +306,16 @@
       .creative-group, .creative-grid { grid-template-columns: minmax(0, 1fr); }
       .creative-grid { max-inline-size: none; }
     }
-    @media (max-width: 60rem) {
-      .headline-flow { grid-template-columns: minmax(0, 1fr); }
-      .headline-flow summary { min-height: 0; }
-      .headline-step:not(:last-child)::after {
-        inset: calc(100% + 1px) auto auto 2rem;
+    @media (max-width: 52rem) {
+      .headline-flow, .headline-outputs { grid-template-columns: minmax(0, 1fr); }
+      .headline-step:not(:last-child)::before {
+        inset: calc(100% + 1px) auto auto 1.5rem;
         width: 1px;
-        height: 1rem;
+        height: 1.25rem;
       }
+      .headline-outputs { gap: .65rem; }
+      .headline-outputs::before, .headline-outputs p::after { display: none; }
+      .headline-outputs p { justify-self: start; }
     }
     @media (max-width: 29rem) {
       .wrap { width: calc(100% - 1.5rem); }
@@ -333,49 +382,37 @@
 
     <section class="section" id="headlines" aria-labelledby="headlines-title">
       <div class="section-heading">
-        <h2 id="headlines-title" tabindex="-1">Как подбирали заголовки</h2>
+        <h2 id="headlines-title" tabindex="-1">Как работает навык составления заголовков</h2>
       </div>
-      <p class="headline-context">Кухни на заказ в Тюмени</p>
-      <div class="headline-flow">
-        <details class="headline-step" name="headline-flow" open>
-          <summary>
-            <span><span class="headline-label">Бриф и посадочная</span>Основы и преимущества</span>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="detail">
-            <p>В основу ставили товар и город: «Кухня в Тюмени» или «Кухонный гарнитур в Тюмени».</p>
-            <p>Для вариантов брали уточнения и преимущества из брифа: свои размеры, замер, 2D- или 3D-проект, гарантию, подарок.</p>
-          </div>
+      <ol class="headline-flow" aria-label="Этапы составления заголовков">
+        <li class="headline-step">
+          <h3>Разбирает бриф</h3>
+          <p>Сверяет бриф и посадочную. Выделяет товар, город, подтверждённые преимущества и условия акций. Для конкретной кампании проверяет кабинет и формат объявления.</p>
+        </li>
+        <li class="headline-step">
+          <h3>Собирает варианты</h3>
+          <p>Меняет основы, уточнения и совместимые преимущества. Товар и город идут в первой фразе, каждое преимущество — отдельным предложением.</p>
+          <span class="headline-example">Товар и город + уточнение + преимущество</span>
+        </li>
+        <li class="headline-step">
+          <h3>Проверяет и отбирает</h3>
+          <p>Убирает дубли и повторы по смыслу. Проверяет длину после правок. При запросе на максимальную длину добирает её уточнениями из брифа.</p>
+          <p>Для комбинаторных объявлений — <strong>до 56 знаков</strong> в заголовке и до 22 в слове.</p>
+        </li>
+      </ol>
+      <div class="headline-outputs" aria-label="Результат по запросу">
+        <p>Что нужно на выходе?</p>
+        <details>
+          <summary>Банк заголовков<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="detail">Возвращает уникальные варианты в чате или файле. Полный банк сохраняет в UTF-8 по одному заголовку на строку, от длинных к коротким.</div>
         </details>
-        <details class="headline-step" name="headline-flow">
+        <details>
           <summary>
-            <span><span class="headline-label">Генерация</span>570 уникальных вариантов</span>
+            Применение в объявлениях
             <span class="toggle" aria-hidden="true"></span>
           </summary>
           <div class="detail">
-            <p>Комбинировали основу, уточнение и совместимые преимущества. Убирали дубли и сохраняли условия акций.</p>
-            <p><strong>Из банка:</strong> «Кухня в Тюмени. Скидка до 20% при заказе на нашем сайте!»</p>
-          </div>
-        </details>
-        <details class="headline-step" name="headline-flow">
-          <summary>
-            <span><span class="headline-label">Проверка длины</span>59 вариантов ровно по 56 знаков</span>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="detail">
-            <p>Считали пробелы и знаки препинания. Лимит заголовка — 56 знаков, лимит слова — 22.</p>
-            <p><strong>56 знаков:</strong> «Кухня в Тюмени по вашим размерам. 3D-проект кухни - 0 ₽!»</p>
-            <p><a href="https://yandex.ru/support/direct/ru/moderation/technical-restrictions">Ограничения Директа</a></p>
-          </div>
-        </details>
-        <details class="headline-step" name="headline-flow">
-          <summary>
-            <span><span class="headline-label">Набор для объявления</span>До 7 заголовков</span>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="detail">
-            <p>В один набор подбирали разные преимущества: например, замер, сроки, гарантию и подарок. Между объявлениями меняли состав и порядок.</p>
-            <p><a href="https://yandex.ru/support/direct/ru/unified-performance-campaign/create-comb-ad">Комбинаторное объявление в Директе</a></p>
+            <strong>Подбирает до 7 заголовков на объявление.</strong> По запросу дополняет свободные позиции, заменяет набор или меняет состав и порядок между объявлениями. Сохраняет исходное состояние, проверяет первую запись через API, затем сверяет все затронутые объявления и фиксирует правки в журнале.
           </div>
         </details>
       </div>
