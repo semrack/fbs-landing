@@ -189,6 +189,30 @@
     .detail { padding: .2rem 1.2rem 1.25rem; color: var(--muted); max-width: 70ch; }
     .detail p + p { margin-top: .55rem; }
     .detail strong { color: var(--ink); font-weight: 650; }
+    .headline-context { margin-bottom: 1.15rem; color: var(--muted); }
+    .headline-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: 1rem;
+    }
+    .headline-step { position: relative; }
+    .headline-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 2rem;
+      left: calc(100% + 1px);
+      width: 1rem;
+      height: 1px;
+      background: var(--accent);
+      pointer-events: none;
+    }
+    .headline-flow summary { min-height: 7rem; }
+    .headline-label { display: block; color: var(--accent); font-size: .85rem; }
+    .headline-flow .detail { overflow-wrap: anywhere; }
+    .headline-flow .detail ul { margin-block: .6rem 0; padding-inline-start: 1.15rem; }
+    .headline-flow .detail li + li { margin-top: .5rem; }
+    .headline-flow a { color: var(--accent); }
     .plan { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
     .plan li + li { margin-top: .65rem; }
     .plan li::marker { color: var(--accent); }
@@ -213,6 +237,15 @@
     }
     @media (max-width: 44rem) {
       .creative-groups, .creative-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 60rem) {
+      .headline-flow { grid-template-columns: minmax(0, 1fr); }
+      .headline-flow summary { min-height: 0; }
+      .headline-step:not(:last-child)::after {
+        inset: calc(100% + 1px) auto auto 2rem;
+        width: 1px;
+        height: 1rem;
+      }
     }
     @media (max-width: 29rem) {
       .wrap { width: calc(100% - 1.5rem); }
@@ -272,6 +305,56 @@
             <video controls playsinline preload="metadata" aria-label="Земля и право — земельный юрист" src="media/land-law.mp4"></video>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="headlines" aria-labelledby="headlines-title">
+      <div class="section-heading">
+        <h2 id="headlines-title" tabindex="-1">Как подбирали заголовки</h2>
+      </div>
+      <p class="headline-context">Кухни на заказ в Тюмени</p>
+      <div class="headline-flow">
+        <details class="headline-step" name="headline-flow" open>
+          <summary>
+            <span><span class="headline-label">Бриф и посадочная</span>Основы и преимущества</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p>В основу ставили товар и город: «Кухня в Тюмени» или «Кухонный гарнитур в Тюмени».</p>
+            <p>Для вариантов брали уточнения и преимущества из брифа: свои размеры, замер, 2D- или 3D-проект, гарантию, подарок.</p>
+          </div>
+        </details>
+        <details class="headline-step" name="headline-flow">
+          <summary>
+            <span><span class="headline-label">Генерация</span>570 уникальных вариантов</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p>Комбинировали основу, уточнение и совместимые преимущества. Убирали дубли и сохраняли условия акций.</p>
+            <p><strong>Из банка:</strong> «Кухня в Тюмени. Скидка до 20% при заказе на нашем сайте!»</p>
+          </div>
+        </details>
+        <details class="headline-step" name="headline-flow">
+          <summary>
+            <span><span class="headline-label">Проверка длины</span>59 вариантов ровно по 56 знаков</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p>Считали пробелы и знаки препинания. Лимит заголовка — 56 знаков, лимит слова — 22.</p>
+            <p><strong>56 знаков:</strong> «Кухня в Тюмени по вашим размерам. 3D-проект кухни - 0 ₽!»</p>
+            <p><a href="https://yandex.ru/support/direct/ru/moderation/technical-restrictions">Ограничения Директа</a></p>
+          </div>
+        </details>
+        <details class="headline-step" name="headline-flow">
+          <summary>
+            <span><span class="headline-label">Набор для объявления</span>До 7 заголовков</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p>В один набор подбирали разные преимущества: например, замер, сроки, гарантию и подарок. Между объявлениями меняли состав и порядок.</p>
+            <p><a href="https://yandex.ru/support/direct/ru/unified-performance-campaign/create-comb-ad">Комбинаторное объявление в Директе</a></p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -357,6 +440,8 @@
     });
     results.forEach(result => result.addEventListener('toggle', () => {
       updateResultsLabel();
+    }));
+    document.querySelectorAll('details').forEach(detail => detail.addEventListener('toggle', () => {
       updateProgress();
     }));
 
