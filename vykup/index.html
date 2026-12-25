@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://semrack.ru/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/vykup/#page", "url": "https://semrack.ru/vykup/", "name": "Процент выкупа на маркетплейсе: калькулятор и формула", "description": "Как рассчитать процент выкупа на Wildberries и Ozon и сколько стоят невыкупы: логистика на одну продажу при разном выкупе, таблица и советы, как поднять выкуп.", "inLanguage": "ru", "dateModified": "2026-11-18", "datePublished": "2026-11-18", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
+<link rel="stylesheet" href="/assets/style.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/vykup/#page", "url": "https://semrack.ru/vykup/", "name": "Процент выкупа на маркетплейсе: калькулятор и формула", "description": "Как рассчитать процент выкупа на Wildberries и Ozon и сколько стоят невыкупы: логистика на одну продажу при разном выкупе, таблица и советы, как поднять выкуп.", "inLanguage": "ru", "dateModified": "2026-12-25", "datePublished": "2026-11-18", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://semrack.ru/"}, {"@type": "ListItem", "position": 2, "name": "Процент выкупа", "item": "https://semrack.ru/vykup/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой процент выкупа считается нормальным?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от категории. В электронике и товарах для дома выкуп обычно высокий — 90% и выше. В одежде и обуви, где покупатели примеряют несколько размеров, — заметно ниже. Сравнивайте свой выкуп с конкурентами в той же категории."}}, {"@type": "Question", "name": "Где посмотреть процент выкупа?", "acceptedAnswer": {"@type": "Answer", "text": "В аналитике кабинета продавца: на Wildberries — в отчётах по продажам и в карточке товара, на Ozon и Маркете — в отчётах по заказам и возвратам."}}, {"@type": "Question", "name": "Входят ли возвраты в процент невыкупа?", "acceptedAnswer": {"@type": "Answer", "text": "Для расчёта логистики — да: за возврат вы тоже платите обратную доставку. Поэтому в поле «Выкуплено» указывайте заказы, которые покупатель забрал и не вернул."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор процента выкупа", "url": "https://semrack.ru/vykup/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
@@ -28,18 +28,18 @@
 <main>
 <div class="wrap"><nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <span>Процент выкупа</span></nav>
 <section class="hero"><h1>Процент выкупа: калькулятор и цена невыкупов</h1><p class="lead">Посчитайте процент выкупа и узнайте, во сколько вам обходятся невыкупленные заказы.</p>
-<p class="upd">Обновлено 18 ноября 2026 · <a href="/o-proekte/">Методика расчёта</a></p><div class="answer"><strong>Коротко</strong>Процент выкупа = выкупленные заказы ÷ все заказы × 100%. При выкупе 70% логистика на одну продажу примерно в 1,7 раза выше тарифа: вы платите доставку и возврат за каждый невыкуп.</div></section>
+<p class="upd">Обновлено 25 декабря 2026 · <a href="/o-proekte/">Методика расчёта</a></p><div class="answer"><strong>Коротко</strong>Процент выкупа = выкупленные заказы ÷ все заказы × 100%. При выкупе 70% логистика на одну продажу примерно в 1,7 раза выше тарифа: вы платите доставку и возврат за каждый невыкуп.</div></section>
 <section class="calc" id="tool" data-tool="buyout" aria-label="Калькулятор"><form class="panel" onsubmit="return false">
 <fieldset><legend>Заказы за период</legend><div class="grid">
-<div><label for="t-orders">Заказов</label><div class="inp"><input id="t-orders" type="number" inputmode="decimal" step="any" min="0" value="100"><span>шт</span></div><p class="hint">Включая отменённые и невыкупленные</p></div><div><label for="t-bought">Выкуплено</label><div class="inp"><input id="t-bought" type="number" inputmode="decimal" step="any" min="0" value="70"><span>шт</span></div><p class="hint">Без возвратов</p></div>
+<div><label for="t-orders">Заказов</label><div class="inp"><input id="t-orders" type="number" inputmode="decimal" step="any" min="0" required value="100"><span>шт</span></div><p class="hint">Включая отменённые и невыкупленные</p></div><div><label for="t-bought">Выкуплено</label><div class="inp"><input id="t-bought" type="number" inputmode="decimal" step="any" min="0" required value="70"><span>шт</span></div><p class="hint">Без возвратов</p></div>
 </div></fieldset>
 <fieldset><legend>Логистика</legend><div class="grid">
-<div><label for="t-logi">Доставка к покупателю</label><div class="inp"><input id="t-logi" type="number" inputmode="decimal" step="any" min="0" value="80"><span>₽</span></div></div><div><label for="t-back">Обратная логистика</label><div class="inp"><input id="t-back" type="number" inputmode="decimal" step="any" min="0" value="50"><span>₽</span></div></div>
+<div><label for="t-logi">Доставка к покупателю</label><div class="inp"><input id="t-logi" type="number" inputmode="decimal" step="any" min="0" required value="80"><span>₽</span></div></div><div><label for="t-back">Обратная логистика</label><div class="inp"><input id="t-back" type="number" inputmode="decimal" step="any" min="0" required value="50"><span>₽</span></div></div>
 </div></fieldset></form>
 <div class="panel res" aria-live="polite">
 <div class="upd">Процент выкупа</div><div class="big" id="o-buyout">—</div>
 <div class="kpis"><div class="kpi"><b id="o-per-sale">—</b><span>логистика на одну продажу</span></div><div class="kpi"><b id="o-loss">—</b><span>переплата из-за невыкупов</span></div><div class="kpi"><b id="o-month">—</b><span>потрачено на невыкупы за период</span></div></div>
-<div class="tblwrap"><table id="o-table"></table></div></div></section>
+<div class="tblwrap"><table id="o-table"></table></div></div><p class="calc-error" id="tool-error" role="status"></p><noscript>Для расчёта включите JavaScript. Формулы доступны ниже.</noscript></section>
 <article class="content narrow"><section class="blk"><h2>Как рассчитать процент выкупа?</h2>
 <div class="formula">Процент выкупа = Выкупленные заказы ÷ Все заказы × 100%</div>
 <p style="margin-top:1em">В знаменатель входят все заказы за период: выкупленные, отказы в пункте выдачи и возвраты. Если 100 человек заказали товар, а забрали и оставили себе 70, выкуп — 70%.</p></section><section class="blk"><h2>Сколько стоит каждый невыкуп</h2>
@@ -58,6 +58,6 @@
 </main>
 <footer class="ftr"><div class="wrap"><div>© 2026 Калькулятор селлера. Расчёты справочные и не заменяют тарифы маркетплейсов и консультацию бухгалтера.</div>
 <div><a href="/wildberries/logistika/">Логистика WB</a> · <a href="/vykup/">Процент выкупа</a> · <a href="/nacenka-i-marzha/">Наценка и маржа</a> · <a href="/fbo-ili-fbs/">FBO или FBS</a> · <a href="/sebestoimost/">Себестоимость</a> · <a href="/drr/">ДРР</a> · <a href="/nds-kalkulyator/">Калькулятор НДС</a> · <a href="/oborachivaemost/">Оборачиваемость</a> · <a href="/o-proekte/">О проекте и методика</a> · <a href="/politika/">Политика конфиденциальности</a> · <a href="#" data-cookie-settings>Настройки cookie</a></div></div></footer>
-<script src="/assets/tools.js?v=2" defer></script>
+<script src="/assets/tools.js?v=3" defer></script>
 </body>
 </html>

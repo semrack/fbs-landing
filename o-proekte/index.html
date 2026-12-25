@@ -16,8 +16,8 @@
 <meta property="og:image" content="https://semrack.ru/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/o-proekte/#page", "url": "https://semrack.ru/o-proekte/", "name": "О проекте и методика расчётов — калькуляторы селлера semrack.ru", "description": "Кто делает калькуляторы для продавцов маркетплейсов, по каким формулам они считают прибыль, логистику с невыкупами и налоги, откуда берутся ставки.", "inLanguage": "ru", "dateModified": "2026-11-18", "datePublished": "2026-11-18", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
+<link rel="stylesheet" href="/assets/style.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/o-proekte/#page", "url": "https://semrack.ru/o-proekte/", "name": "О проекте и методика расчётов — калькуляторы селлера semrack.ru", "description": "Кто делает калькуляторы для продавцов маркетплейсов, по каким формулам они считают прибыль, логистику с невыкупами и налоги, откуда берутся ставки.", "inLanguage": "ru", "dateModified": "2026-12-25", "datePublished": "2026-11-18", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://semrack.ru/"}, {"@type": "ListItem", "position": 2, "name": "О проекте", "item": "https://semrack.ru/o-proekte/"}]}</script>
 <script src="/assets/consent.js?v=2" defer></script>
 </head>
@@ -26,7 +26,7 @@
 <main>
 <div class="wrap"><nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <span>О проекте</span></nav>
 <section class="hero"><h1>О проекте и методика</h1><p class="lead">Кто делает калькуляторы, как они считают и откуда берутся ставки.</p>
-<p class="upd">Обновлено 18 ноября 2026 · <a href="/o-proekte/">Методика расчёта</a></p></section>
+<p class="upd">Обновлено 25 декабря 2026 · <a href="/o-proekte/">Методика расчёта</a></p></section>
 
 <article class="content narrow"><section class="blk"><h2>Что это за сайт?</h2>
 <p>Бесплатные калькуляторы для продавцов маркетплейсов. Цель — за минуту понять, сколько вы реально зарабатываете с одной продажи на Wildberries, Ozon и Яндекс Маркете с учётом невыкупов, рекламы и налогов.</p></section><section class="blk"><h2>Методика расчёта</h2>
@@ -34,8 +34,8 @@
 <li>Считаем прибыль на одну выкупленную единицу товара.</li>
 <li>Логистику распределяем с учётом невыкупов: Логистика + (1 − Выкуп) ÷ Выкуп × (Логистика + Обратная логистика).</li>
 <li>НДС выделяем из цены: Цена × ставка ÷ (100 + ставка).</li>
-<li>УСН «Доходы» — от цены без НДС; УСН «Доходы минус расходы» — от разницы, но не меньше 1% дохода.</li>
-<li>Цену для целевой маржи находим численно: подбираем цену, при которой прибыль равна заданному проценту от цены.</li>
+<li>УСН «Доходы» — от выручки без НДС. Для УСН «Доходы минус расходы» модель применяет ставку к разнице и условно резервирует минимум 1% дохода. По правилам ФНС минимальный налог сравнивают по итогам года, поэтому расчёт на одну продажу ориентировочный. <a href="https://www.nalog.gov.ru/rn77/ip/ip_pay_taxes/usn/">Правила УСН в ФНС</a>.</li>
+<li>Цену для целевой маржи находим численно и округляем вверх до целого рубля. Если выкуп равен нулю, прибыль на выкупленную единицу не определена. При недостижимой марже калькулятор выводит соответствующее сообщение.</li>
 </ul></section><section class="blk"><h2>Откуда данные и как часто они обновляются?</h2>
 <p>Ставки по умолчанию — типовые значения, собранные из официальных справок маркетплейсов и отраслевых разборов. Официальные тарифы: <a href="https://seller.wildberries.ru/" rel="nofollow">портал продавца Wildberries</a>, <a href="https://seller-edu.ozon.ru/" rel="nofollow">база знаний Ozon Seller</a>, <a href="https://yandex.ru/support/marketplace/introduction/table.html" rel="nofollow">тарифы в справке Яндекс Маркета</a>. Сайт пересматривается после каждого крупного изменения тарифов; дата обновления указана на каждой странице. Для решений о ценах всегда сверяйтесь с личным кабинетом продавца.</p>
 <p>Введённые в калькулятор данные остаются в вашем браузере и никуда не отправляются.</p></section></article>

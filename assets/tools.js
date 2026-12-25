@@ -7,7 +7,7 @@
   var n = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
   var rub = function (v, d) { if (!isFinite(v)) return '—'; var k = Math.pow(10, d || 0); return (v < 0 ? '−' : '') + (Math.round(Math.abs(v) * k) / k).toLocaleString('ru-RU') + ' ₽'; };
   var pct = function (v) { return isFinite(v) ? (Math.round(v * 10) / 10).toLocaleString('ru-RU') + '%' : '—'; };
-  var num = function (v, d) { var k = Math.pow(10, d || 0); return isFinite(v) ? (Math.round(v * k) / k).toLocaleString('ru-RU') : '—'; };
+  var num = function (v, d) { if (!Number.isFinite(v)) return '—'; var k = Math.pow(10, d || 0); return isFinite(v) ? (Math.round(v * k) / k).toLocaleString('ru-RU') : '—'; };
   var set = function (id, t, cls) { var el = $(id); if (!el) return; el.textContent = t; if (cls !== undefined) el.className = cls; };
 
   var TOOLS = {
@@ -29,16 +29,18 @@
     // Процент выкупа и стоимость невыкупов
     'buyout': function () {
       var orders = n('t-orders'), bought = n('t-bought');
-      var b = orders > 0 ? Math.min(bought / orders, 1) : 0;
+      var valid = orders > 0 && bought <= orders;
+      var b = valid ? bought / orders : NaN;
       var L = n('t-logi'), R = n('t-back');
       set('o-buyout', pct(b * 100), 'big');
       var perSale = b > 0 ? L + (1 - b) / b * (L + R) : NaN;
       set('o-per-sale', rub(perSale));
       set('o-loss', b > 0 ? rub(perSale - L) : '—');
-      set('o-month', rub((orders - bought) * (L + R)));
+      set('o-month', valid ? rub((orders - bought) * (L + R)) : '—');
+      if (!valid) $('tool-error').textContent = 'Укажите положительное число заказов и число выкупов не больше числа заказов.';
       var rows = [30, 40, 50, 60, 70, 80, 90, 100].map(function (p) {
         var x = p / 100, v = L + (1 - x) / x * (L + R);
-        return '<tr><td>' + p + '%</td><td>' + rub(v) + '</td><td>×' + num(v / L, 1) + '</td></tr>';
+        return '<tr><td>' + p + '%</td><td>' + rub(v) + '</td><td>×' + num(L > 0 ? v / L : NaN, 1) + '</td></tr>';
       }).join('');
       $('o-table').innerHTML = '<tr><th>Выкуп</th><th>Логистика на продажу</th><th>К тарифу</th></tr>' + rows;
     },
@@ -65,21 +67,23 @@
       set('o-fbo', rub(fbo), 'big ' + (fbo >= 0 ? 'pos' : 'neg'));
       set('o-fbs', rub(fbs), 'big ' + (fbs >= 0 ? 'pos' : 'neg'));
       var d = (fbo - fbs) * q;
-      set('o-diff', Math.abs(d) < 1 ? 'Схемы примерно равны' :
+      set('o-diff', !Number.isFinite(d) ? 'При выкупе 0% сравнение прибыли на продажу невозможно' : Math.abs(d) < 1 ? 'Схемы примерно равны' :
         (d > 0 ? 'FBO выгоднее на ' : 'FBS выгоднее на ') + rub(Math.abs(d)) + ' в месяц');
     }
   };
 
   // Себестоимость единицы товара
   TOOLS['cost'] = function () {
-    var qty = Math.max(n('t-qty'), 1), defect = Math.min(n('t-defect'), 99) / 100;
+    var qty = n('t-qty'), defect = n('t-defect') / 100;
+    if (qty <= 0 || defect > 1) { $('tool-error').textContent = 'Количество должно быть больше нуля, а брак — от 0 до 100%.'; return; }
     var batch = n('t-buy') * qty + n('t-delivery') + n('t-customs') + n('t-batch-other');
     var perUnitVar = n('t-pack') + n('t-mark') + n('t-ff');
     var good = qty * (1 - defect);
     var unit = good > 0 ? batch / good + perUnitVar * qty / good : NaN;
     set('o-unit', rub(unit, 2), 'big');
     set('o-batch', rub(batch + perUnitVar * qty));
-    set('o-good', num(good, 0) + ' шт');
+    set('o-good', num(good, 2) + ' шт');
+    if (good === 0) $('tool-error').textContent = 'Нет годных единиц: себестоимость годного товара не определена.';
     set('o-markup', n('t-buy') > 0 ? pct((unit / n('t-buy') - 1) * 100) : '—');
   };
   // ДРР
@@ -91,7 +95,7 @@
     set('o-max', pct(maxDrr));
     var cur = rev > 0 ? ads / rev * 100 : NaN;
     set('o-left', isFinite(cur) && isFinite(maxDrr) ? rub(pre - P * cur / 100) : '—');
-    set('o-verdict', !isFinite(cur) || !isFinite(maxDrr) ? '' : cur < maxDrr ? 'Реклама окупается: ДРР ниже допустимого' : 'Реклама съедает всю прибыль: ДРР выше допустимого');
+    set('o-verdict', !isFinite(cur) || !isFinite(maxDrr) ? '' : cur < maxDrr ? 'После рекламы остаётся прибыль' : cur === maxDrr ? 'Прибыль после рекламы равна нулю' : 'Расходы на рекламу превышают прибыль до рекламы');
   };
   // НДС
   TOOLS['vat'] = function () {
@@ -105,7 +109,8 @@
   };
   // Оборачиваемость
   TOOLS['turnover'] = function () {
-    var stock = n('t-stock'), sold = n('t-sold'), days = Math.max(n('t-days'), 1);
+    var stock = n('t-stock'), sold = n('t-sold'), days = n('t-days');
+    if (days <= 0) { $('tool-error').textContent = 'Период должен быть больше нуля дней.'; return; }
     var perDay = sold / days;
     var d = perDay > 0 ? stock / perDay : NaN;
     set('o-days', isFinite(d) ? num(d, 1) + ' дн.' : '—', 'big');
@@ -116,7 +121,8 @@
 
   // Авито: комиссия Авито Доставки, продвижение, тариф
   TOOLS['avito'] = function () {
-    var P = n('t-price'), C = n('t-cost'), sales = Math.max(n('t-sales'), 1);
+    var P = n('t-price'), C = n('t-cost'), sales = n('t-sales');
+    if (sales <= 0) { $('tool-error').textContent = 'Для распределения расходов укажите число продаж больше нуля.'; return; }
     var fee = Math.max(P * n('t-fee') / 100, n('t-min'));
     var promo = n('t-promo') / sales, tariff = n('t-tariff') / sales;
     var other = n('t-ship') + n('t-pack');
@@ -131,6 +137,22 @@
 
   var fn = TOOLS[root.getAttribute('data-tool')];
   if (!fn) return;
-  root.addEventListener('input', fn);
-  fn();
+  function render() {
+    var error = $('tool-error');
+    error.textContent = '';
+    root.querySelectorAll('[id^="o-"]').forEach(function (el) { el.textContent = '—'; });
+    var invalid = Array.from(root.querySelectorAll('input[type="number"]')).filter(function (input) {
+      var bad = input.value === '' || !input.validity.valid || !Number.isFinite(Number(input.value));
+      if (bad) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      return bad;
+    });
+    if (invalid.length) {
+      error.textContent = 'Проверьте выделенные поля: значения должны быть заполнены и находиться в допустимом диапазоне.';
+      return;
+    }
+    fn();
+  }
+  root.addEventListener('input', render);
+  render();
 })();

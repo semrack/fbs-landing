@@ -13,12 +13,12 @@
   var root = document.getElementById('calc');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
-  var num = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
-  var rub = function (v) { return (v < 0 ? '−' : '') + Math.abs(Math.round(v)).toLocaleString('ru-RU') + ' ₽'; };
-  var pct = function (v) { return (isFinite(v) ? (Math.round(v * 10) / 10).toLocaleString('ru-RU') : '—') + '%'; };
+  var num = function (id) { return Number($(id).value); };
+  var rub = function (v) { return Number.isFinite(v) ? Math.round(v).toLocaleString('ru-RU') + ' ₽' : '—'; };
+  var pct = function (v) { return Number.isFinite(v) ? (Math.round(v * 10) / 10).toLocaleString('ru-RU') + '%' : '—'; };
 
   function compute(P, s) {
-    var b = Math.min(Math.max(s.buyout, 1), 100) / 100;
+    var b = s.buyout / 100;
     var logi = s.logistics + (1 - b) / b * (s.logistics + s.back); // логистика на одну выкупленную единицу с учётом невыкупов
     var fee = P * s.commission / 100 + P * s.acquiring / 100;
     var ads = P * s.ads / 100;
@@ -39,7 +39,7 @@
   function read() {
     return {
       cost: num('c-cost'), commission: num('c-commission'), acquiring: num('c-acquiring'),
-      logistics: num('c-logistics'), back: num('c-back'), buyout: num('c-buyout') || 100,
+      logistics: num('c-logistics'), back: num('c-back'), buyout: num('c-buyout'),
       storage: num('c-storage'), other: num('c-other'), ads: num('c-ads'),
       tax: $('c-tax').value, taxRate: num('c-taxrate'), vat: num('c-vat')
     };
@@ -47,28 +47,48 @@
 
   function solvePrice(s, targetMargin) {
     // цена, при которой маржа = targetMargin; бисекция, прибыль растёт с ценой
-    var lo = 1, hi = 1e7;
+    var lo = 0, hi = 1e7;
     var f = function (P) { return compute(P, s).profit - P * targetMargin / 100; };
-    if (f(hi) < 0) return NaN;
+    if (!Number.isFinite(f(hi)) || f(hi) < 0) return NaN;
     for (var i = 0; i < 80; i++) { var mid = (lo + hi) / 2; if (f(mid) >= 0) hi = mid; else lo = mid; }
     return hi;
   }
 
   function render() {
-    var P = num('c-price'), s = read(), r = compute(P, s);
+    var invalid = Array.from(root.querySelectorAll('input[type="number"]')).filter(function (input) {
+      var bad = input.value === '' || !input.validity.valid || !Number.isFinite(Number(input.value));
+      if (bad) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      return bad;
+    });
+    var message = $('r-error');
     var big = $('r-profit');
+    var s = read();
+    if (invalid.length || s.buyout === 0) {
+      message.textContent = s.buyout === 0 && !invalid.length
+        ? 'При выкупе 0% продаж нет: прибыль на одну продажу посчитать нельзя.'
+        : 'Проверьте выделенные поля: значения должны быть заполнены и находиться в допустимом диапазоне.';
+      big.className = 'big';
+      ['r-profit','r-margin','r-roi','r-payout','r-be','r-target'].forEach(function (id) { $(id).textContent = '—'; });
+      $('r-bar').textContent = '';
+      $('r-legend').textContent = '';
+      return;
+    }
+    message.textContent = '';
+    var P = num('c-price'), r = compute(P, s);
     big.textContent = rub(r.profit);
     big.className = 'big ' + (r.profit >= 0 ? 'pos' : 'neg');
     $('r-margin').textContent = pct(r.margin);
     $('r-roi').textContent = pct(r.roi);
     $('r-payout').textContent = rub(r.payout);
-    $('r-be').textContent = rub(solvePrice(s, 0));
+    var breakeven = solvePrice(s, 0);
+    $('r-be').textContent = Number.isFinite(breakeven) ? rub(Math.ceil(breakeven)) : 'Недостижима';
 
     var parts = [
       ['cost', 'Себестоимость', s.cost], ['fee', 'Комиссия и эквайринг', r.fee],
       ['logi', 'Логистика с учётом невыкупов', r.logi], ['ads', 'Реклама', r.ads],
       ['other', 'Хранение и прочее', r.other], ['tax', 'Налоги (УСН + НДС)', r.tax + r.vat],
-      ['profit', 'Прибыль', Math.max(r.profit, 0)]
+      ['profit', 'Прибыль', r.profit]
     ];
     var total = parts.reduce(function (a, p) { return a + Math.max(p[2], 0); }, 0) || 1;
     $('r-bar').innerHTML = parts.map(function (p) {
@@ -108,7 +128,7 @@
   // восстановление прошлых значений на этой же странице
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('mpcalc') || 'null'); } catch (e) {}
-  if (saved && (saved.mp === current || root.hasAttribute('data-any'))) {
+  if (saved && Object.prototype.hasOwnProperty.call(PRESETS, saved.mp) && (saved.mp === current || root.hasAttribute('data-any'))) {
     current = saved.mp || current;
     Object.keys(saved).forEach(function (k) { if ($(k)) $(k).value = saved[k]; });
     root.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mp === current); });

@@ -59,6 +59,9 @@ label small{font-weight:400;color:var(--muted)}
 .inp input:focus,.inp select:focus{outline:none}
 .inp span{padding:0 12px;color:var(--muted);font-size:15px}
 .hint{font-size:13px;color:var(--muted);margin:3px 0 0}
+.inp:has([aria-invalid="true"]){border-color:var(--bad)}
+.calc-error{color:var(--bad);font-size:14px;margin:8px 0}
+.calc-error:empty{display:none}
 .big{font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .big.neg{color:var(--bad)}.big.pos{color:var(--good)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}

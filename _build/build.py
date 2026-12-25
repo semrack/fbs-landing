@@ -23,8 +23,9 @@ def calc_block(mp, any_mp=False):
 
     def field(id_, label, unit, value, hint="", step="any"):
         h = f'<p class="hint">{hint}</p>' if hint else ""
+        upper = ' max="100"' if unit == "%" else ""
         return (f'<div><label for="{id_}">{label}</label><div class="inp">'
-                f'<input id="{id_}" type="number" inputmode="decimal" step="{step}" min="0" value="{value}">'
+                f'<input id="{id_}" type="number" inputmode="decimal" step="{step}" min="0"{upper} required value="{value}">'
                 f'<span>{unit}</span></div>{h}</div>')
 
     return f'''<section class="calc" id="calc" data-mp="{mp}"{' data-any' if any_mp else ''} aria-label="Калькулятор">
@@ -50,25 +51,27 @@ def calc_block(mp, any_mp=False):
 {field("c-taxrate", "Ставка налога", "%", 6, "В части регионов ниже")}
 <div><label for="c-vat">НДС <small>для УСН</small></label><div class="inp"><select id="c-vat">
 <option value="0">Без НДС (доход до 20 млн ₽)</option><option value="5">5%</option><option value="7">7%</option><option value="22">22%</option></select></div>
-<p class="hint">НДС 22% считается без вычетов</p></div>
+<p class="hint">НДС 22% считается без вычетов. УСН 15% рассчитан на основе модели, годовой минимальный налог распределён условно.</p></div>
 </div></fieldset>
 </form>
 <div class="panel res" aria-live="polite">
 <div class="upd">Прибыль с одной продажи</div>
 <div class="big" id="r-profit">—</div>
+<p class="calc-error" id="r-error" role="status"></p>
+<noscript><p>Для интерактивного расчёта включите JavaScript. Формулы и пример расчёта доступны ниже.</p></noscript>
 <div class="kpis">
 <div class="kpi"><b id="r-margin">—</b><span>маржинальность</span></div>
 <div class="kpi"><b id="r-roi">—</b><span>ROI на себестоимость</span></div>
-<div class="kpi"><b id="r-payout">—</b><span>перечислит маркетплейс</span></div>
+<div class="kpi"><b id="r-payout">—</b><span>расчётная выплата после комиссии, логистики и хранения</span></div>
 <div class="kpi"><b id="r-be">—</b><span>цена без убытка</span></div>
 </div>
 <div class="bar" id="r-bar" aria-hidden="true"></div>
 <ul class="legend" id="r-legend"></ul>
 <div class="target"><div class="row"><div>
 <label for="c-target">Какую цену поставить для маржи</label>
-<div class="inp"><input id="c-target" type="number" inputmode="decimal" min="0" max="90" value="20"><span>%</span></div>
+<div class="inp"><input id="c-target" type="number" inputmode="decimal" min="0" max="90" step="any" required value="20"><span>%</span></div>
 </div></div><p style="margin:10px 0 0">Нужна цена: <b id="r-target">—</b></p></div>
-<p class="note">Ставки по умолчанию — типовые на {SITE["updated_human"]}. Подставьте свои из личного кабинета: тарифы меняются по нескольку раз в год.</p>
+<p class="note">Ставки по умолчанию — примеры на {SITE["updated_human"]}. Подставьте свои из личного кабинета: тарифы меняются по нескольку раз в год.</p>
 </div>
 </section>'''
 
@@ -92,11 +95,13 @@ def strip_tags(s):
 
 def page_html(p):
     url = SITE["base"] + p["path"]
+    modified_iso = p.get("modified_iso", UPDATED_ISO)
+    modified_human = p.get("modified_human", SITE["updated_human"])
     crumbs = ""
     ld = [{
         "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page", "url": url,
         "name": p["title"], "description": p["description"], "inLanguage": "ru",
-        "dateModified": UPDATED_ISO, "datePublished": SITE["published_iso"],
+        "dateModified": modified_iso, "datePublished": SITE["published_iso"],
         "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": SITE["base"] + "/"},
         "publisher": {"@type": "Organization", "name": SITE["name"], "url": SITE["base"] + "/"},
     }]
@@ -123,34 +128,40 @@ def page_html(p):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == p["path"] else ""}>{n}</a>' for h, n in NAV)
     answer = f'<div class="answer"><strong>Коротко</strong>{p["answer"]}</div>' if p.get("answer") else ""
     calc = calc_block(p["calc"], p.get("calc_any", False)) if p.get("calc") else ""
-    script = '<script src="/assets/calc.js?v=1" defer></script>' if p.get("calc") else ""
+    script = '<script src="/assets/calc.js?v=2" defer></script>' if p.get("calc") else ""
     if p.get("tool"):
-        calc = f'<section class="calc" id="tool" data-tool="{p["tool"]}" aria-label="Калькулятор">{p["tool_html"]}</section>'
-        script = '<script src="/assets/tools.js?v=2" defer></script>'
+        calc = (f'<section class="calc" id="tool" data-tool="{p["tool"]}" aria-label="Калькулятор">{p["tool_html"]}'
+                '<p class="calc-error" id="tool-error" role="status"></p><noscript>Для расчёта включите JavaScript. Формулы доступны ниже.</noscript></section>')
+        script = '<script src="/assets/tools.js?v=3" defer></script>'
         ld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": p["app_name"],
                    "url": url, "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
                    "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}})
     faq = faq_html(p["faq"]) if p.get("faq") else ""
+    related = ""
+    if p["path"] in {"/wildberries/", "/ozon/", "/yandex-market/", "/nacenka-i-marzha/", "/sebestoimost/", "/drr/"}:
+        related = ('<section class="blk"><h2>Расчёт цены продажи</h2>'
+                   '<p><a href="/#price">Как рассчитать цену товара без убытка и с целевой маржой</a> '
+                   'с учётом комиссии, логистики, рекламы и налогов.</p></section>')
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f'''<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{p["title"]}</title>
-<meta name="description" content="{p["description"]}">
+<title>{html.escape(p["title"])}</title>
+<meta name="description" content="{html.escape(p["description"], quote=True)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="{p.get("robots", "index, follow, max-snippet:-1, max-image-preview:large")}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="{SITE["name"]}">
-<meta property="og:title" content="{p["title"]}">
-<meta property="og:description" content="{p["description"]}">
+<meta property="og:title" content="{html.escape(p["title"], quote=True)}">
+<meta property="og:description" content="{html.escape(p["description"], quote=True)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE["base"]}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 {lds}
 <script src="/assets/consent.js?v=2" defer></script>
 </head>
@@ -159,9 +170,9 @@ def page_html(p):
 <main>
 <div class="wrap">{crumbs}
 <section class="hero"><h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p>
-<p class="upd">Обновлено {SITE["updated_human"]} · <a href="/o-proekte/">Методика расчёта</a></p>{answer}</section>
+<p class="upd">Обновлено {modified_human} · <a href="/o-proekte/">Методика расчёта</a></p>{answer}</section>
 {calc}
-<article class="content narrow">{blockify(p["body"])}{faq}</article>
+<article class="content narrow">{blockify(p["body"])}{related}{faq}</article>
 </div>
 </main>
 <footer class="ftr"><div class="wrap"><div>© 2026 {SITE["name"]}. Расчёты справочные и не заменяют тарифы маркетплейсов и консультацию бухгалтера.</div>
@@ -180,7 +191,7 @@ def main():
             f.write(page_html(p))
     # sitemap
     urls = "".join(
-        f"<url><loc>{SITE['base']}{p['path']}</loc><lastmod>{UPDATED_ISO}</lastmod></url>"
+        f"<url><loc>{SITE['base']}{p['path']}</loc><lastmod>{p.get('modified_iso', UPDATED_ISO)}</lastmod></url>"
         for p in PAGES if p.get("sitemap", True))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
