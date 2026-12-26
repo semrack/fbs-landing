@@ -13,8 +13,10 @@
   var root = document.getElementById('calc');
   if (!root) return;
   var ozon = root.hasAttribute('data-ozon');
-  var scheme = 'FBO';
-  var storageKey = ozon ? 'mpcalc-ozon' : 'mpcalc';
+  var warehouse = ozon ? 'FBO' : root.dataset.compare;
+  var market = warehouse === 'FBY', wb = warehouse === 'FBW';
+  var scheme = warehouse;
+  var storageKey = warehouse ? 'mpcalc-' + root.dataset.mp : 'mpcalc';
   var $ = function (id) { return document.getElementById(id); };
   var num = function (id) { return Number($(id).value); };
   var rub = function (v) { return Number.isFinite(v) ? Math.round(v).toLocaleString('ru-RU') + ' ₽' : '—'; };
@@ -23,7 +25,9 @@
   function compute(P, s) {
     var b = s.buyout / 100;
     var outbound = s.logistics + s.handling;
-    var logi = outbound + s.last + (1 - b) / b * (outbound + s.back);
+    var last = s.standard ? Math.min(P * 0.05, 1000) : s.last;
+    var losses = (1 - b) / b * (outbound + s.back);
+    var logi = outbound + last + losses;
     var fee = P * s.commission / 100 + P * s.acquiring / 100 + s.payment;
     var ads = P * s.ads / 100;
     var vat = s.vat > 0 ? P * s.vat / (100 + s.vat) : 0;
@@ -34,25 +38,64 @@
     else tax = income * s.taxRate / 100;
     var profit = income - expenses - tax;
     return {
-      fee: fee, logi: logi, ads: ads, vat: vat, tax: tax, profit: profit,
+      fee: fee, logi: logi, last: last, losses: losses, ads: ads, vat: vat, tax: tax, profit: profit,
       other: s.storage + s.other, payout: P - fee - logi - s.storage,
       margin: P > 0 ? profit / P * 100 : NaN, roi: s.cost > 0 ? profit / s.cost * 100 : NaN
     };
   }
 
-  function read(mode) {
-    var field = function (id) { return num(id + (ozon && (mode || scheme) === 'FBS' ? '-fbs' : '')); };
-    return {
-      payment: current === 'ym' ? num('c-payment') : 0,
+  function read(mode, price) {
+    var seller = warehouse && (mode || scheme) === 'FBS';
+    var field = function (id) { return num(id + (seller ? '-fbs' : '')); };
+    var values = {
+      payment: market ? 0.12 / num('c-quantity') : current === 'ym' ? num('c-payment') : 0,
       cost: num('c-cost'), commission: field('c-commission'), acquiring: num('c-acquiring'),
       logistics: field('c-logistics'), back: field('c-back'), buyout: field('c-buyout'),
-      handling: ozon ? field('c-handling') : 0, last: ozon ? field('c-last') : 0,
+      handling: warehouse ? field('c-handling') : 0, last: ozon || market ? field('c-last') : 0,
       storage: field('c-storage'), other: num('c-other'), ads: num('c-ads'),
       tax: $('c-tax').value, taxRate: num('c-taxrate'), vat: num('c-vat')
     };
+    if (market && $('c-delivery').value === 'auto') {
+      var liters = Math.ceil(num('c-volume'));
+      if (smallItem(price === undefined ? num('c-price') : price)) {
+        values.commission = 42;
+        values.logistics = values.last = values.back = 0;
+      } else {
+        values.standard = true;
+        values.logistics = Math.min(5500, 92 + 8 * (Math.min(liters, 200) - 1) + 5 * Math.max(0, liters - 200));
+        values.back = 15 + (seller && $('c-return').value === 'local' ? 0 : values.logistics);
+      }
+    }
+    return values;
+  }
+
+  // Срез тарифов Маркета на 26.12.2026. Подбор цены ведём в текущем диапазоне.
+  function smallItem(price) { return price <= 300 && num('c-volume') <= 5; }
+
+  function syncMarket() {
+    var auto = $('c-delivery').value === 'auto';
+    var bundle = auto && smallItem(num('c-price'));
+    var own = $('c-schedule').value === 'custom';
+    if (!own) $('c-acquiring').value = $('c-schedule').value;
+    $('c-acquiring').readOnly = !own;
+    $('c-volume').disabled = !auto;
+    $('c-return').disabled = !auto || bundle;
+    $('market-info').textContent = !auto ? 'Укажите в колонках свои тарифы. Не дублируйте услуги, включённые в размещение.'
+      : bundle ? 'Единый тариф 42% для обеих схем включает доставку и возврат. Ставки размещения ниже нужны только для подбора цены свыше 300 ₽.'
+      : 'Среднюю милю, доставку и возврат считаем по объёму и цене. Возврат рассчитан для одной штуки в отправлении.';
+    root.querySelectorAll('[data-manual]').forEach(function (row) {
+      row.hidden = row.dataset.manual === 'commission' ? false : auto;
+      row.querySelectorAll('input').forEach(function (el) { el.disabled = row.hidden; });
+    });
   }
 
   function solvePrice(s, targetMargin) {
+    if (market && $('c-delivery').value === 'auto' && num('c-volume') <= 5) {
+      // На границе 300 ₽ комиссия и доставка меняются скачком.
+      // Ищем минимальную целую цену внутри каждого тарифа по отдельности.
+      var low = priceInRange(read(scheme, 300), targetMargin, 1, 300);
+      return Number.isFinite(low) ? low : priceInRange(read(scheme, 301), targetMargin, 301, 1e7);
+    }
     // цена, при которой маржа = targetMargin; бисекция, прибыль растёт с ценой
     var lo = 0, hi = 1e7;
     var f = function (P) { return compute(P, s).profit - P * targetMargin / 100; };
@@ -61,9 +104,23 @@
     return hi;
   }
 
+  function priceInRange(s, margin, lo, hi) {
+    function enough(p) { return compute(p, s).profit >= p * margin / 100 - 1e-8; }
+    if (!enough(hi)) return NaN;
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (enough(mid)) hi = mid;
+      else lo = mid + 1;
+    }
+    return lo;
+  }
+
   function render() {
-    $('payment-field').hidden = current !== 'ym';
-    $('c-payment').disabled = current !== 'ym';
+    if (market) syncMarket();
+    if ($('payment-field')) {
+      $('payment-field').hidden = current !== 'ym';
+      $('c-payment').disabled = current !== 'ym';
+    }
     var invalid = Array.from(root.querySelectorAll('input[type="number"]')).filter(function (input) {
       if (input.disabled) return false;
       var bad = input.value === '' || !input.validity.valid || !Number.isFinite(Number(input.value));
@@ -74,10 +131,11 @@
     var message = $('r-error');
     var big = $('r-profit');
     var s = read();
-    if (ozon) {
+    if (warehouse) {
       $('oz-breakdown').textContent = scheme;
       $('oz-fbo').textContent = $('oz-fbs').textContent = $('oz-diff').textContent = '—';
       $('oz-warning').textContent = '';
+      if (!ozon) $('rate-impact').textContent = '';
     }
     if (invalid.length || s.buyout === 0) {
       message.textContent = s.buyout === 0 && !invalid.length
@@ -91,13 +149,13 @@
     }
     message.textContent = '';
     var P = num('c-price'), r = compute(P, s);
-    if (ozon) {
-      var fbo = compute(P, read('FBO')).profit, fbs = compute(P, read('FBS')).profit;
+    if (warehouse) {
+      var fbo = compute(P, read(warehouse)).profit, fbs = compute(P, read('FBS')).profit;
       var difference = Math.round(fbo * 100) - Math.round(fbs * 100);
       $('oz-fbo').textContent = money(fbo);
       $('oz-fbs').textContent = money(fbs);
       $('oz-diff').textContent = !difference ? 'Результаты совпадают.'
-        : 'По схеме ' + (difference > 0 ? 'FBO' : 'FBS') + ' результат выше на ' + money(Math.abs(difference) / 100) + ' за продажу.';
+        : 'По схеме ' + (difference > 0 ? warehouse : 'FBS') + ' результат выше на ' + money(Math.abs(difference) / 100) + ' за продажу.';
       if (Math.max(fbo, fbs) < 0) $('oz-diff').textContent += ' Обе схемы убыточны.';
     }
     big.textContent = rub(r.profit);
@@ -114,26 +172,49 @@
       ['other', 'Хранение и прочее', r.other], ['tax', 'Налоги (УСН + НДС)', r.tax + r.vat],
       ['profit', 'Прибыль', r.profit]
     ];
-    var total = parts.reduce(function (a, p) { return a + Math.max(p[2], 0); }, 0) || 1;
-    if (ozon) {
-      parts.splice(1, 2, ['fee', 'Вознаграждение Ozon', P * s.commission / 100],
-        ['acquiring', 'Эквайринг', P * s.acquiring / 100],
-        ['logi', 'Перевозка и выдача', s.logistics + s.last],
+    if (warehouse) {
+      var name = market ? (s.standard || $('c-delivery').value === 'manual' ? 'Размещение' : 'Единый тариф') :
+        wb ? 'Комиссия WB (КВВ)' : 'Вознаграждение Ozon';
+      parts.splice(1, 2, ['fee', name, P * s.commission / 100],
+        ['acquiring', market ? 'Перевод платежа' : 'Эквайринг', P * s.acquiring / 100],
+        ['logi', market ? 'Средняя миля' : wb ? 'Доставка' : 'Перевозка и выдача', s.logistics + (ozon ? r.last : 0)],
         ['handling', 'Обработка и передача', s.handling],
-        ['returns', 'Расходы на невыкупы', (100 - s.buyout) / s.buyout * (s.logistics + s.handling + s.back)]);
+        ['returns', 'Расходы на невыкупы', r.losses]);
+      if (market) parts.splice(3, 0, ['payment', 'Приём платежа', s.payment], ['last', 'Доставка покупателю', r.last]);
+      if (!ozon) {
+        parts.splice(-3, 1, ['other', 'Хранение', s.storage], ['misc', 'Прочее', s.other]);
+        $('r-payout').textContent = money(r.payout);
+      }
     }
+    var total = parts.reduce(function (a, p) { return a + Math.max(p[2], 0); }, 0) || 1;
     $('r-bar').innerHTML = parts.map(function (p) {
       return '<i style="width:' + (Math.max(p[2], 0) / total * 100) + '%;background:' + COLORS[p[0]] + '"></i>';
     }).join('');
     $('r-legend').innerHTML = parts.map(function (p) {
-      return '<li style="--c:' + COLORS[p[0]] + '"><em>' + p[1] + '</em><span>' + (ozon ? money(p[2]) : rub(p[2])) + (P > 0 ? ' · ' + pct(p[2] / P * 100) : '') + '</span></li>';
+      return '<li style="--c:' + COLORS[p[0]] + '"><em>' + p[1] + '</em><span>' + (warehouse ? money(p[2]) : rub(p[2])) + (P > 0 ? ' · ' + pct(p[2] / P * 100) : '') + '</span></li>';
     }).join('');
 
     var t = solvePrice(s, num('c-target'));
     $('r-target').textContent = isFinite(t) ? rub(Math.ceil(t)) : 'недостижимо при этих ставках';
-    if (ozon) {
+    if (warehouse) {
       big.textContent = money(r.profit);
-      if ([t, breakeven].some(function (x) { return isFinite(x) && (Math.ceil(x) <= 300) !== (P <= 300); })) {
+      if (wb && s.commission <= 99) {
+        var increased = Object.assign({}, s, {commission: s.commission + 1});
+        var price = solvePrice(increased, 0);
+        $('rate-impact').textContent = 'Если КВВ вырастет на 1 п. п., комиссия увеличится на ' + money(P / 100) +
+          ', прибыль составит ' + money(compute(P, increased).profit) + '. Цена без убытка — ' +
+          (Number.isFinite(price) ? rub(Math.ceil(price)) : 'недостижима') + '.';
+      }
+      if (market) {
+        $('rate-impact').textContent = 'За перевод при ставке ' + pct(s.acquiring) + ' удержат ' + money(P * s.acquiring / 100) +
+          '. Разница между ежедневной выплатой и отсрочкой на 4 недели — ' + money(P * 0.017) + ' на штуку.';
+        if ($('c-delivery').value === 'auto') {
+          if ([t, breakeven].some(function (x) { return isFinite(x) && smallItem(Math.ceil(x)) !== smallItem(P); })) {
+            $('oz-warning').textContent = 'При подборе цены учли смену тарифа на границе 300 ₽. Выше неё действует введённая ставка размещения по категории.';
+          }
+        }
+      }
+      if (ozon && [t, breakeven].some(function (x) { return isFinite(x) && (Math.ceil(x) <= 300) !== (P <= 300); })) {
         $('oz-warning').textContent = 'Расчётная цена переходит границу 300 ₽. Проверьте другой тариф логистики и комиссию.';
       }
     }
@@ -191,18 +272,21 @@
     current = saved.mp || current;
     Object.keys(saved).forEach(function (k) { if ($(k)) $(k).value = saved[k]; });
     root.querySelectorAll('button[data-mp]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mp === current); });
-  } else if (!ozon) {
+  } else if (!warehouse) {
     applyPreset(current);
     return;
   }
-  if (ozon) initOzon();
+  if (warehouse) initComparison();
   render();
 
   function money(value) {
     return value.toLocaleString('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ₽';
   }
 
-  function initOzon() {
+  function initComparison() {
+    COLORS.payment = '#ab76a3';
+    COLORS.last = '#4775b7';
+    COLORS.misc = '#646b7e';
     COLORS.acquiring = '#9769dd';
     COLORS.handling = '#0078a6';
     COLORS.returns = '#00a59b';
@@ -214,7 +298,21 @@
     buttons.forEach(function (b) {
       b.addEventListener('click', function () { select(b.dataset.scheme); render(); });
     });
-    if (location.hash === '#from-logistics') {
+    if (wb && location.hash === '#from-logistics') {
+      var notice = $('from-logistics');
+      notice.hidden = false;
+      try {
+        var quote = JSON.parse(sessionStorage.getItem('wb-quote'));
+        sessionStorage.removeItem('wb-quote');
+        if (quote) {
+          $('c-logistics').value = quote.outbound;
+          $('c-back').value = quote.back;
+          $('c-buyout').value = quote.buyout;
+          notice.textContent = 'В FBW перенесены прямая доставка, обратная доставка и выкуп. Данные FBS сохранены.';
+        }
+      } catch (e) { /* Видимая подсказка о ручном вводе. */ }
+    }
+    if (ozon && location.hash === '#from-logistics') {
       var info = $('from-logistics');
       info.hidden = false;
       try {

@@ -3,6 +3,7 @@
   'use strict';
   var root = document.getElementById('tool');
   if (!root) return;
+  var wbQuote;
   var $ = function (id) { return document.getElementById(id); };
   var n = function (id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; };
   var rub = function (v, d) { if (!isFinite(v)) return '—'; var k = Math.pow(10, d || 0); return (v < 0 ? '−' : '') + (Math.round(Math.abs(v) * k) / k).toLocaleString('ru-RU') + ' ₽'; };
@@ -27,12 +28,18 @@
       } else {
         base = n('t-base') + (liters - 1) * n('t-extra');
       }
-      var total = base * n('t-coef') / 100;
+      var total = Math.round(base * n('t-coef')) / 100;
+      base = Math.round(base * 100) / 100;
       set('o-liters', num(liters, 3) + ' л');
       set('o-base', rub(base, 2));
       set('o-total', rub(total, 2), 'big');
       var b = n('t-buyout') / 100;
       set('o-per-sale', b > 0 ? rub(total + (1 - b) / b * (total + base), 2) : '—');
+      if ($('to-wb') && b > 0) {
+        wbQuote = {outbound: total, back: base, buyout: n('t-buyout')};
+        $('to-wb').disabled = false;
+      }
+      if (b === 0) $('tool-error').textContent = 'Для расчёта на одну продажу укажите выкуп больше нуля.';
     },
     // Процент выкупа и стоимость невыкупов
     'buyout': function () {
@@ -298,6 +305,10 @@
   var fn = TOOLS[root.getAttribute('data-tool')];
   if (!fn) return;
   function render() {
+    if ($('to-wb')) {
+      wbQuote = null;
+      $('to-wb').disabled = true;
+    }
     if (fn === TOOLS.roi) syncRoiMode();
     var error = $('tool-error');
     error.textContent = '';
@@ -320,5 +331,15 @@
     fn();
   }
   root.addEventListener('input', render);
+  if ($('to-wb')) $('to-wb').addEventListener('click', function () {
+    render();
+    if (!wbQuote) return;
+    try {
+      sessionStorage.setItem('wb-quote', JSON.stringify(wbQuote));
+      location.assign('/wildberries/#from-logistics');
+    } catch (e) {
+      $('tool-error').textContent = 'Браузер запретил перенос. Укажите доставку, обратный тариф и выкуп в FBW вручную.';
+    }
+  });
   render();
 })();

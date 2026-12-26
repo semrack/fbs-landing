@@ -18,6 +18,14 @@
 .oz .oz-send:disabled{opacity:.55;cursor:default}
 .oz .pair{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;align-items:center;font-size:14px;margin:8px 0}
 .oz .pair>span{font-weight:600}
+.oz .pair[hidden]{display:none}
+.oz [data-compare] .inp:has(input:disabled),.oz [data-compare] .inp:has(input:read-only),.oz [data-compare] .inp:has(select:disabled){background:var(--bg2)}
+.oz [data-compare] .inp+ .grid{margin-top:12px}
+.oz [data-compare] #rate-impact{padding:10px 12px;border-left:3px solid var(--accent);font-size:14px}
+.oz [data-compare] .oz-diff{font-weight:600}
+.oz [data-compare] .legend em{min-width:0}
+.oz [data-compare] .legend span{font-variant-numeric:tabular-nums}
+.oz [data-compare] .tabs button{flex:1}
 .oz .pair label{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
 .oz .pair input,.oz .dimensions input{font-size:16px;padding:9px 5px 9px 9px;appearance:textfield;-moz-appearance:textfield}
 .oz .pair input::-webkit-inner-spin-button,.oz .dimensions input::-webkit-inner-spin-button{appearance:none}
@@ -45,6 +53,8 @@
  .oz .pair label{position:static;clip-path:none;height:auto;width:auto;font-size:0;margin:0}
  .oz .pair label:after{font-size:12px;color:var(--muted)}
  .oz .pair>div:nth-child(2) label:after{content:"FBO"}
+ .oz [data-compare="FBW"] .pair>div:nth-child(2) label:after{content:"FBW"}
+ .oz [data-compare="FBY"] .pair>div:nth-child(2) label:after{content:"FBY"}
  .oz .pair>div:nth-child(3) label:after{content:"FBS"}
  .oz .dimensions{gap:5px}
  .oz .oz-compare>div{padding:8px}
