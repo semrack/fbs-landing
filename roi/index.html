@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор ROI онлайн — окупаемость инвестиций в товар</title>
+<meta name="description" content="Рассчитайте ROI партии товара по прибыли или выручке и расходам. Узнайте, сколько приносит каждый вложенный рубль и какой прибыли не хватает до цели.">
+<link rel="canonical" href="https://semrack.ru/roi/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Калькулятор селлера">
+<meta property="og:title" content="Калькулятор ROI онлайн — окупаемость инвестиций в товар">
+<meta property="og:description" content="Рассчитайте ROI партии товара по прибыли или выручке и расходам. Узнайте, сколько приносит каждый вложенный рубль и какой прибыли не хватает до цели.">
+<meta property="og:url" content="https://semrack.ru/roi/">
+<meta property="og:image" content="https://semrack.ru/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/roi/#page", "url": "https://semrack.ru/roi/", "name": "Калькулятор ROI онлайн — окупаемость инвестиций в товар", "description": "Рассчитайте ROI партии товара по прибыли или выручке и расходам. Узнайте, сколько приносит каждый вложенный рубль и какой прибыли не хватает до цели.", "inLanguage": "ru", "dateModified": "2026-12-26", "datePublished": "2026-12-26", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://semrack.ru/"}, {"@type": "ListItem", "position": 2, "name": "ROI", "item": "https://semrack.ru/roi/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что значит ROI 100%?", "acceptedAnswer": {"@type": "Answer", "text": "Прибыль равна сумме вложений. При затратах на закупку 100 000 ₽ прибыль после всех расходов тоже составила 100 000 ₽."}}, {"@type": "Question", "name": "Что означает отрицательный ROI?", "acceptedAnswer": {"@type": "Answer", "text": "Партия принесла убыток. Если при вложениях 100 000 ₽ потеряли 15 000 ₽, ROI равен −15%."}}, {"@type": "Question", "name": "Можно ли сравнить ROI за месяц и за год?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала приведите периоды к сопоставимому сроку. Калькулятор показывает результат за введённый период без пересчёта на год."}}, {"@type": "Question", "name": "Как учесть остатки на складе?", "acceptedAnswer": {"@type": "Answer", "text": "Для расчёта по реализованным товарам сопоставьте их выручку с вложениями и расходами именно на проданные единицы. Итог по всей партии станет известен после распродажи остатков."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор ROI — окупаемость вложений", "url": "https://semrack.ru/roi/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
+<script src="/assets/consent.js?v=2" defer></script>
+</head>
+<body>
+<header class="hdr"><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"></i>Калькулятор селлера</a><nav class="nav" aria-label="Разделы"><a href="/">Калькулятор</a><a href="/wildberries/">Wildberries</a><a href="/ozon/">Ozon</a><a href="/yandex-market/">Яндекс Маркет</a><a href="/avito/">Авито</a><a href="/nalogi/">Налоги</a><a href="/o-proekte/">О проекте</a></nav></div></header>
+<main><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <span>ROI</span></nav>
+<section class="hero"><h1>Калькулятор ROI — окупаемость вложений</h1>
+<p class="lead">Узнайте, сколько прибыли принёс каждый рубль, вложенный в партию товара. Выберите расчёт по готовой прибыли или укажите выручку и расходы.</p>
+<p class="upd">Обновлено 26 декабря 2026 · <a href="#method">Как считаем</a></p>
+</section>
+<section class="calc period" id="tool" data-tool="roi" aria-label="Калькулятор ROI — окупаемость вложений">
+<form class="panel" onsubmit="return false">
+<fieldset><legend>Партия товара</legend>
+<label for="t-mode">Какие данные у вас есть?</label>
+<div class="inp"><select id="t-mode">
+<option value="net">Готовая прибыль</option>
+<option value="sales">Выручка и расходы</option>
+</select></div>
+<p class="note">Возьмите данные одной партии за завершённый цикл продаж.</p>
+<div><label for="t-capital">Вложения в партию</label><div class="inp"><input id="t-capital" type="number" inputmode="decimal" step="0.01" min="0" max="500000000" required value="100000"><span>₽</span></div></div>
+</fieldset>
+<fieldset id="roi-net"><legend>Финансовый результат</legend>
+<div><label for="t-net">Чистая прибыль или убыток</label><div class="inp"><input id="t-net" type="number" inputmode="decimal" step="0.01" min="-500000000" max="500000000" required value="20000"><span>₽</span></div></div>
+<p class="hint">Вычтите все расходы, включая стоимость партии, только один раз. Убыток вводите со знаком минус.</p>
+</fieldset>
+<fieldset id="roi-sales" hidden disabled><legend>Продажи партии</legend>
+<div class="grid">
+<div><label for="t-revenue">Выручка после возвратов</label><div class="inp"><input id="t-revenue" type="number" inputmode="decimal" step="0.01" min="0" max="500000000" required value="150000"><span>₽</span></div></div>
+<div><label for="t-expenses">Остальные расходы</label><div class="inp"><input id="t-expenses" type="number" inputmode="decimal" step="0.01" min="0" max="500000000" required value="30000"><span>₽</span></div></div>
+</div><p class="hint">Стоимость партии вычтем автоматически. В остальные расходы включите комиссии, логистику, рекламу и налоги без повторного учёта закупки.</p>
+</fieldset>
+<fieldset><legend>Цель за тот же период</legend>
+<div><label for="t-goal">Желаемый ROI</label><div class="inp"><input id="t-goal" type="number" inputmode="decimal" step="0.01" min="0" max="1000" required value="25"><span>%</span></div></div>
+</fieldset>
+<p class="calc-error" id="tool-error" role="status"></p>
+<noscript>Для расчёта включите JavaScript. Формулы и примеры доступны ниже.</noscript>
+</form>
+<div class="panel res" aria-live="polite">
+<div class="upd">ROI за период</div><div class="big" id="o-rate">—</div>
+<div class="kpis">
+<div class="kpi"><b id="o-profit">—</b><span>прибыль за период</span></div>
+<div class="kpi"><b id="o-unit">—</b><span>результат на вложенный рубль</span></div>
+<div class="kpi"><b id="o-target">—</b><span>прибыль для целевого ROI</span></div>
+<div class="kpi"><b id="o-gap">—</b><span>не хватает до цели</span></div>
+</div>
+<p class="summary" id="o-summary" data-message></p>
+</div></section>
+<article class="content narrow">
+<div class="answer"><strong>Пример расчёта</strong>Вложили 100 000 ₽ в партию и получили 20 000 ₽ чистой прибыли. ROI за весь цикл равен 20%. Каждый вложенный рубль принёс 20 копеек прибыли.</div>
+<section class="blk"><h2 id="method">Как рассчитать ROI в процентах?</h2>
+<p>ROI (Return on Investment) показывает отношение результата к вложенной сумме. Выберите базу расчёта. Для продавца это могут быть деньги на закупку, упаковку и доставку партии на склад. Отнесите каждый расход к одной группе, чтобы не вычитать его дважды.</p>
+<div class="formula">ROI = Чистая прибыль ÷ Вложения × 100%<br>Чистая прибыль = Выручка − Вложения в партию − Остальные расходы</div>
+<p>В режиме «Готовая прибыль» введите результат после всех расходов. В режиме «Выручка и расходы» указывайте продажи до удержания комиссии маркетплейса. Если берёте сумму выплаты, проверьте, какие расходы площадка уже вычла.</p>
+<p class="note">Базовая методика — <a href="https://corporatefinanceinstitute.com/resources/financial-modeling/return-on-investment-calculator/">Corporate Finance Institute</a>.</p></section>
+<section class="blk"><h2>Пример расчёта ROI для продавца на маркетплейсе</h2>
+<p>Продавец закупил 100 единиц товара по 1 000 ₽. После возвратов вся партия продана за 150 000 ₽. Помимо закупки, продавец заплатил 30 000 ₽ за услуги площадки, рекламу и налоги.</p>
+<div class="tblwrap"><table>
+<tr><th>Показатель</th><th>Расчёт</th><th>Результат</th></tr>
+<tr><td>Прибыль</td><td>150 000 − 100 000 − 30 000</td><td>20 000 ₽</td></tr>
+<tr><td>ROI</td><td>20 000 ÷ 100 000 × 100%</td><td>20%</td></tr>
+<tr><td>Рентабельность продаж</td><td>20 000 ÷ 150 000 × 100%</td><td>13,33%</td></tr>
+<tr><td>Прибыль для ROI 25%</td><td>100 000 × 25%</td><td>25 000 ₽</td></tr>
+</table></div>
+<p>До цели не хватает 5 000 ₽. Экономия 50 ₽ на каждой из 100 единиц закроет разницу при прежних продажах. Проверьте <a href="/sebestoimost/">себестоимость единицы</a> и <a href="/oborachivaemost/">оборачиваемость партии</a>.</p></section>
+<section class="blk"><h2>Чем ROI отличается от ROMI и рентабельности продаж?</h2>
+<p>ROI партии показывает отдачу от денег, вложенных в товар. В <a href="/rentabelnost-prodazh/">рентабельности продаж</a> базой служит выручка. Для оценки отдельной рекламной кампании используйте <a href="/romi/">калькулятор ROMI</a>, который учитывает прирост продаж и расходы на продвижение.</p>
+<p>В <a href="/">калькуляторе юнит-экономики</a> ROI считается на себестоимость одной штуки. Для сравнения с партией проверьте, что состав вложений и расходов совпадает.</p></section>
+<section class="blk faq"><h2 id="faq">Частые вопросы</h2>
+<details><summary>Что значит ROI 100%?</summary><p>Прибыль равна сумме вложений. При затратах на закупку 100 000 ₽ прибыль после всех расходов тоже составила 100 000 ₽.</p></details>
+<details><summary>Что означает отрицательный ROI?</summary><p>Партия принесла убыток. Если при вложениях 100 000 ₽ потеряли 15 000 ₽, ROI равен −15%.</p></details>
+<details><summary>Можно ли сравнить ROI за месяц и за год?</summary><p>Сначала приведите периоды к сопоставимому сроку. Калькулятор показывает результат за введённый период без пересчёта на год.</p></details>
+<details><summary>Как учесть остатки на складе?</summary><p>Для расчёта по реализованным товарам сопоставьте их выручку с вложениями и расходами именно на проданные единицы. Итог по всей партии станет известен после распродажи остатков.</p></details>
+</section></article></div></main>
+<footer class="ftr"><div class="wrap"><div>© 2026 Калькулятор селлера. Расчёты справочные и не заменяют тарифы маркетплейсов и консультацию бухгалтера.</div>
+<div><a href="/wildberries/logistika/">Логистика WB</a> · <a href="/vykup/">Процент выкупа</a> · <a href="/nacenka-i-marzha/">Наценка и маржа</a> · <a href="/fbo-ili-fbs/">FBO или FBS</a> · <a href="/sebestoimost/">Себестоимость</a> · <a href="/drr/">ДРР</a> · <a href="/nds-kalkulyator/">Калькулятор НДС</a> · <a href="/oborachivaemost/">Оборачиваемость</a> · <a href="/o-proekte/">О проекте и методика</a> · <a href="/politika/">Политика конфиденциальности</a> · <a href="#" data-cookie-settings>Настройки cookie</a></div></div></footer>
+<script src="/assets/tools.js?v=6" defer></script>
+</body>
+</html>

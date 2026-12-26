@@ -226,15 +226,86 @@
     } catch (e) { /* Оставляем видимым предупреждение об исходном примере. */ }
   }
 
+  // Денежные значения в копейках, проценты в сотых долях процентного пункта.
+  function cents(id) { return Math.round(n(id) * 100); }
+  function cash(value) {
+    if (value !== 0 && Math.abs(value) < 0.5) {
+      return value < 0 ? 'Убыток < 0,01 ₽' : '< 0,01 ₽';
+    }
+    return rub(Math.round(Math.abs(value)) * Math.sign(value) / 100, 2);
+  }
+  function showReturn(profit, basis) {
+    var rate = profit / basis * 100;
+    var text = rate !== 0 && Math.abs(rate) < 0.005
+      ? '≈ 0%' : rate.toLocaleString('ru-RU', {maximumFractionDigits: 2}) + '%';
+    set('o-rate', text, 'big' + (profit < 0 ? ' neg' : profit > 0 ? ' pos' : ''));
+    set('o-profit', cash(profit));
+  }
+
+  TOOLS.roi = function () {
+    var capital = cents('t-capital');
+    if (!capital) {
+      $('tool-error').textContent = 'Для расчёта ROI вложения должны быть больше нуля.';
+      return;
+    }
+    var profit = $('t-mode').value === 'net' ? cents('t-net')
+      : cents('t-revenue') - capital - cents('t-expenses');
+    var target = Math.ceil(capital * cents('t-goal') / 10000);
+    showReturn(profit, capital);
+    var perRuble = profit * 100 / capital;
+    set('o-unit', (perRuble !== 0 && Math.abs(perRuble) < 0.005 ? '≈ 0' : num(perRuble, 2)) + ' коп.');
+    set('o-target', cash(target));
+    set('o-gap', cash(Math.max(0, target - profit)));
+    set('o-summary', profit < 0 ? 'Убыток составил ' + cash(-profit) + '. Для выхода в ноль нужно покрыть эту сумму.'
+      : profit === 0 ? 'Вложения окупились. Прибыль равна нулю.'
+      : profit >= target ? 'Цель достигнута. Прибыль сверх цели — ' + cash(profit - target) + '.'
+      : 'До целевой прибыли не хватает ' + cash(target - profit) + '.');
+  };
+
+  TOOLS.romi = function () {
+    var spend = cents('t-budget'), margin = cents('t-margin');
+    if (!spend) {
+      $('tool-error').textContent = 'При нулевых расходах на маркетинг ROMI не определён.';
+      return;
+    }
+    var lift = cents('t-revenue') - cents('t-baseline');
+    var contribution = lift * margin / 10000;
+    var profit = (lift * margin - spend * 10000) / 10000;
+    showReturn(profit, spend);
+    set('o-lift', cash(lift));
+    set('o-breakdown', 'Вклад до рекламы ' + cash(contribution) + ' минус расходы на маркетинг ' + cash(spend) + '.');
+    if (margin <= 0) {
+      set('o-summary', 'При нулевой маржинальности дополнительная выручка не покрывает расходы на маркетинг.');
+      return;
+    }
+    // Округление вверх до ближайшей копейки, достаточной для достижения цели.
+    var threshold = Math.ceil(spend * 10000 / margin);
+    var goal = Math.ceil(spend * (10000 + cents('t-goal')) / margin);
+    set('o-threshold', cash(threshold));
+    set('o-target', cash(goal));
+    set('o-summary', lift < 0 ? 'Выручка ниже базовой на ' + cash(-lift) + '. Проверьте сопоставимость периодов.'
+      : lift < threshold ? 'Для окупаемости нужно ещё ' + cash(threshold - lift) + ' выручки при той же маржинальности.'
+      : lift < goal ? 'Расходы окупились. До цели не хватает ' + cash(goal - lift) + ' дополнительной выручки.'
+      : 'Цель достигнута. При заданной маржинальности расходы на маркетинг окупились.');
+  };
+
+  function syncRoiMode() {
+    var net = $('t-mode').value === 'net';
+    $('roi-net').hidden = $('roi-net').disabled = !net;
+    $('roi-sales').hidden = $('roi-sales').disabled = net;
+  }
+
   var fn = TOOLS[root.getAttribute('data-tool')];
   if (!fn) return;
   function render() {
+    if (fn === TOOLS.roi) syncRoiMode();
     var error = $('tool-error');
     error.textContent = '';
     root.querySelectorAll('[id^="o-"]').forEach(function (el) {
       el.textContent = el.hasAttribute('data-message') ? '' : '—';
     });
     var invalid = Array.from(root.querySelectorAll('input[type="number"]')).filter(function (input) {
+      if (input.matches(':disabled')) return false;
       var bad = input.value === '' || !input.validity.valid || !Number.isFinite(Number(input.value));
       if (bad) input.setAttribute('aria-invalid', 'true');
       else input.removeAttribute('aria-invalid');
