@@ -14,17 +14,25 @@
     // Логистика Wildberries по литражу
     'wb-logistics': function () {
       var liters = n('t-l') * n('t-w') * n('t-h') / 1000;
-      var base = liters <= 1 ? n('t-base') : n('t-base') + (liters - 1) * n('t-extra');
-      var withCoef = base * n('t-coef') / 100 * n('t-ktr');
-      var irp = n('t-price') * n('t-irp') / 100;
-      var total = withCoef + irp;
-      set('o-liters', num(liters, 2) + ' л');
+      if (liters <= 0) {
+        $('tool-error').textContent = 'Укажите положительные размеры упаковки.';
+        return;
+      }
+      var base;
+      if (liters <= 1) {
+        var limit = [200, 400, 600, 800, 1000].find(function (ml) {
+          return liters <= ml / 1000;
+        });
+        base = n('t-' + limit);
+      } else {
+        base = n('t-base') + (liters - 1) * n('t-extra');
+      }
+      var total = base * n('t-coef') / 100;
+      set('o-liters', num(liters, 3) + ' л');
       set('o-base', rub(base, 2));
-      set('o-coef', rub(withCoef, 2));
-      set('o-irp', rub(irp, 2));
       set('o-total', rub(total, 2), 'big');
       var b = n('t-buyout') / 100;
-      set('o-per-sale', b > 0 ? rub(total + (1 - b) / b * (total + n('t-back')), 0) : '—');
+      set('o-per-sale', b > 0 ? rub(total + (1 - b) / b * (total + base), 2) : '—');
     },
     // Процент выкупа и стоимость невыкупов
     'buyout': function () {
@@ -37,7 +45,7 @@
       set('o-per-sale', rub(perSale));
       set('o-loss', b > 0 ? rub(perSale - L) : '—');
       set('o-month', valid ? rub((orders - bought) * (L + R)) : '—');
-      if (!valid) $('tool-error').textContent = 'Укажите положительное число заказов и число выкупов не больше числа заказов.';
+      if (!valid) $('tool-error').textContent = 'Укажите число доставленных единиц больше нуля. Выкупленных единиц должно быть не больше доставленных.';
       var rows = [30, 40, 50, 60, 70, 80, 90, 100].map(function (p) {
         var x = p / 100, v = L + (1 - x) / x * (L + R);
         return '<tr><td>' + p + '%</td><td>' + rub(v) + '</td><td>×' + num(L > 0 ? v / L : NaN, 1) + '</td></tr>';
@@ -89,6 +97,7 @@
   // ДРР
   TOOLS['drr'] = function () {
     var ads = n('t-ads'), rev = n('t-rev');
+    if (rev <= 0) $('tool-error').textContent = 'При нулевой выручке ДРР не определён.';
     set('o-drr', rev > 0 ? pct(ads / rev * 100) : '—', 'big');
     var P = n('t-price'), pre = n('t-pre');
     var maxDrr = P > 0 ? pre / P * 100 : NaN;
@@ -111,6 +120,11 @@
   TOOLS['turnover'] = function () {
     var stock = n('t-stock'), sold = n('t-sold'), days = n('t-days');
     if (days <= 0) { $('tool-error').textContent = 'Период должен быть больше нуля дней.'; return; }
+    if (stock <= 0 && sold > 0) {
+      $('tool-error').textContent = 'Проверьте средний остаток за период продаж.';
+      return;
+    }
+    if (sold === 0) $('tool-error').textContent = 'Без продаж срок оборота не определён.';
     var perDay = sold / days;
     var d = perDay > 0 ? stock / perDay : NaN;
     set('o-days', isFinite(d) ? num(d, 1) + ' дн.' : '—', 'big');
@@ -128,9 +142,9 @@
     var other = n('t-ship') + n('t-pack');
     var tax = P * n('t-tax') / 100;
     var profit = P - C - fee - promo - tariff - other - tax;
-    set('o-profit', rub(profit), 'big ' + (profit >= 0 ? 'pos' : 'neg'));
+    set('o-profit', rub(profit, 2), 'big ' + (profit >= 0 ? 'pos' : 'neg'));
     set('o-margin', P > 0 ? pct(profit / P * 100) : '—');
-    set('o-fee', rub(fee) + (P > 0 ? ' · ' + pct(fee / P * 100) : ''));
+    set('o-fee', rub(fee, 2) + (P > 0 ? ' · ' + pct(fee / P * 100) : ''));
     set('o-promo', rub(promo + tariff));
     set('o-month', rub(profit * sales));
   };
@@ -148,6 +162,8 @@
       return bad;
     });
     if (invalid.length) {
+      var panel = invalid[0].closest('details');
+      if (panel) panel.open = true;
       error.textContent = 'Проверьте выделенные поля: значения должны быть заполнены и находиться в допустимом диапазоне.';
       return;
     }

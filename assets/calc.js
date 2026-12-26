@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  // Типовые значения на ноябрь 2026. Это примеры для старта: точные ставки — в личном кабинете продавца.
+  // Учебные примеры. Ставки продавец вводит из своего кабинета.
   var PRESETS = {
     wb: { name: 'Wildberries', commission: 30, acquiring: 2, logistics: 80, back: 50, buyout: 80, storage: 5 },
     ozon: { name: 'Ozon', commission: 45, acquiring: 1.5, logistics: 90, back: 40, buyout: 90, storage: 5 },
@@ -20,7 +20,7 @@
   function compute(P, s) {
     var b = s.buyout / 100;
     var logi = s.logistics + (1 - b) / b * (s.logistics + s.back); // логистика на одну выкупленную единицу с учётом невыкупов
-    var fee = P * s.commission / 100 + P * s.acquiring / 100;
+    var fee = P * s.commission / 100 + P * s.acquiring / 100 + s.payment;
     var ads = P * s.ads / 100;
     var vat = s.vat > 0 ? P * s.vat / (100 + s.vat) : 0;
     var income = P - vat;
@@ -38,6 +38,7 @@
 
   function read() {
     return {
+      payment: current === 'ym' ? num('c-payment') : 0,
       cost: num('c-cost'), commission: num('c-commission'), acquiring: num('c-acquiring'),
       logistics: num('c-logistics'), back: num('c-back'), buyout: num('c-buyout'),
       storage: num('c-storage'), other: num('c-other'), ads: num('c-ads'),
@@ -55,7 +56,10 @@
   }
 
   function render() {
+    $('payment-field').hidden = current !== 'ym';
+    $('c-payment').disabled = current !== 'ym';
     var invalid = Array.from(root.querySelectorAll('input[type="number"]')).filter(function (input) {
+      if (input.disabled) return false;
       var bad = input.value === '' || !input.validity.valid || !Number.isFinite(Number(input.value));
       if (bad) input.setAttribute('aria-invalid', 'true');
       else input.removeAttribute('aria-invalid');
@@ -85,7 +89,7 @@
     $('r-be').textContent = Number.isFinite(breakeven) ? rub(Math.ceil(breakeven)) : 'Недостижима';
 
     var parts = [
-      ['cost', 'Себестоимость', s.cost], ['fee', 'Комиссия и эквайринг', r.fee],
+      ['cost', 'Себестоимость', s.cost], ['fee', current === 'ym' ? 'Размещение и платежи' : 'Комиссия и эквайринг', r.fee],
       ['logi', 'Логистика с учётом невыкупов', r.logi], ['ads', 'Реклама', r.ads],
       ['other', 'Хранение и прочее', r.other], ['tax', 'Налоги (УСН + НДС)', r.tax + r.vat],
       ['profit', 'Прибыль', r.profit]
@@ -112,6 +116,7 @@
   var current = root.getAttribute('data-mp') || 'wb';
   function applyPreset(mp) {
     var p = PRESETS[mp]; current = mp;
+    $('c-payment').value = 0.12;
     $('c-commission').value = p.commission; $('c-acquiring').value = p.acquiring;
     $('c-logistics').value = p.logistics; $('c-back').value = p.back;
     $('c-buyout').value = p.buyout; $('c-storage').value = p.storage;

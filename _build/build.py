@@ -4,7 +4,7 @@
 Папки, начинающиеся с "_", GitHub Pages (Jekyll) не публикует.
 """
 import json, os, html
-from pages import PAGES, SITE, UPDATED_ISO
+from pages import PAGES, SITE, UPDATED_ISO, REVIEW_DATE_HUMAN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -38,6 +38,7 @@ def calc_block(mp, any_mp=False):
 <fieldset><legend>Удержания маркетплейса</legend><div class="grid">
 {field("c-commission", "Комиссия", "%", 30, "Ставка вашей категории из личного кабинета")}
 {field("c-acquiring", "Эквайринг / перевод", "%", 2)}
+<div id="payment-field" hidden>{field("c-payment", "Приём платежа на штуку", "₽", 0.12, "0,12 ₽ разделите на число штук одного артикула в заказе")}</div>
 {field("c-logistics", "Логистика к покупателю", "₽", 80, "За одну доставку")}
 {field("c-back", "Обратная логистика", "₽", 50, "За один невыкуп или возврат")}
 {field("c-buyout", "Процент выкупа", "%", 80)}
@@ -50,8 +51,8 @@ def calc_block(mp, any_mp=False):
 <option value="usn6">УСН «Доходы»</option><option value="usn15">УСН «Доходы минус расходы»</option></select></div></div>
 {field("c-taxrate", "Ставка налога", "%", 6, "В части регионов ниже")}
 <div><label for="c-vat">НДС <small>для УСН</small></label><div class="inp"><select id="c-vat">
-<option value="0">Без НДС (доход до 20 млн ₽)</option><option value="5">5%</option><option value="7">7%</option><option value="22">22%</option></select></div>
-<p class="hint">НДС 22% считается без вычетов. УСН 15% рассчитан на основе модели, годовой минимальный налог распределён условно.</p></div>
+<option value="0">Освобождение от НДС</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option><option value="22">22%</option></select></div>
+<p class="hint">НДС выделяется из цены без зачёта входного налога. УСН 15% рассчитан на основе модели, годовой минимальный налог распределён условно.</p></div>
 </div></fieldset>
 </form>
 <div class="panel res" aria-live="polite">
@@ -71,7 +72,7 @@ def calc_block(mp, any_mp=False):
 <label for="c-target">Какую цену поставить для маржи</label>
 <div class="inp"><input id="c-target" type="number" inputmode="decimal" min="0" max="90" step="any" required value="20"><span>%</span></div>
 </div></div><p style="margin:10px 0 0">Нужна цена: <b id="r-target">—</b></p></div>
-<p class="note">Ставки по умолчанию — примеры на {SITE["updated_human"]}. Подставьте свои из личного кабинета: тарифы меняются по нескольку раз в год.</p>
+<p class="note">Поля заполнены для примера. Введите свои тарифы из кабинета продавца. При смене цены проверьте ставку комиссии заново.</p>
 </div>
 </section>'''
 
@@ -128,11 +129,11 @@ def page_html(p):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == p["path"] else ""}>{n}</a>' for h, n in NAV)
     answer = f'<div class="answer"><strong>Коротко</strong>{p["answer"]}</div>' if p.get("answer") else ""
     calc = calc_block(p["calc"], p.get("calc_any", False)) if p.get("calc") else ""
-    script = '<script src="/assets/calc.js?v=2" defer></script>' if p.get("calc") else ""
+    script = '<script src="/assets/calc.js?v=3" defer></script>' if p.get("calc") else ""
     if p.get("tool"):
         calc = (f'<section class="calc" id="tool" data-tool="{p["tool"]}" aria-label="Калькулятор">{p["tool_html"]}'
                 '<p class="calc-error" id="tool-error" role="status"></p><noscript>Для расчёта включите JavaScript. Формулы доступны ниже.</noscript></section>')
-        script = '<script src="/assets/tools.js?v=3" defer></script>'
+        script = '<script src="/assets/tools.js?v=4" defer></script>'
         ld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": p["app_name"],
                    "url": url, "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
                    "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}})
@@ -197,7 +198,7 @@ def main():
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     # llms.txt — краткая карта сайта для AI-ассистентов
     lines = [f"# {SITE['name']}", "", f"> {SITE['tagline']}", "",
-             f"Обновлено: {SITE['updated_human']}.", "", "## Страницы", ""]
+             f"Обновлено: {REVIEW_DATE_HUMAN}.", "", "## Страницы", ""]
     for p in PAGES:
         if p.get("sitemap", True):
             lines.append(f"- [{p['h1']}]({SITE['base']}{p['path']}): {p['description']}")
