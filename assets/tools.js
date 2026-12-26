@@ -149,12 +149,91 @@
     set('o-month', rub(profit * sales));
   };
 
+  // Рентабельность за период. Прибыль может быть отрицательной.
+  TOOLS['profitability'] = function () {
+    var revenue = n('t-revenue'), profit = n('t-profit'), goal = n('t-goal');
+    var kind = $('t-kind').value;
+    set('o-metric', {
+      net: 'Рентабельность продаж по чистой прибыли',
+      operating: 'Операционная рентабельность продаж',
+      gross: 'Валовая рентабельность продаж'
+    }[kind]);
+    set('o-kind', {
+      net: 'Чистая прибыль после всех расходов и налогов.',
+      operating: 'Операционная прибыль от основной деятельности до процентов и налога на прибыль.',
+      gross: 'Валовая прибыль равна выручке за вычетом себестоимости продаж.'
+    }[kind]);
+    if (revenue <= 0) {
+      $('tool-error').textContent = 'При нулевой выручке рентабельность не определена. Укажите выручку больше нуля.';
+      return;
+    }
+    var rate = profit / revenue * 100;
+    var target = Math.round(Math.round(revenue * 100) * Math.round(goal * 100) / 10000) / 100;
+    var gap = Math.round((target - profit) * 100) / 100;
+    set('o-rate', num(rate, 2) + '%', 'big ' + (profit < 0 ? 'neg' : 'pos'));
+    set('o-per-ruble', num(rate, 2) + ' коп.');
+    set('o-target', rub(target, 2));
+    set('o-difference', rub(Math.abs(gap), 2));
+    set('o-direction', gap > 0 ? 'не хватает до цели' : gap < 0 ? 'сверх цели' : 'цель достигнута');
+    set('o-points', num(rate - goal, 2) + ' п. п.');
+    set('o-summary', gap > 0 ? 'При той же выручке нужно увеличить прибыль на ' + rub(gap, 2) + '.'
+      : gap < 0 ? 'Прибыль выше целевой на ' + rub(-gap, 2) + '.' : 'Прибыль соответствует цели.');
+  };
+
+  // Считаем в копейках, чтобы округление 0,30 − 0,20 не добавляло лишнюю продажу.
+  TOOLS['breakeven'] = function () {
+    var fixed = Math.round(n('t-fixed') * 100), price = Math.round(n('t-price') * 100);
+    var contribution = price - Math.round(n('t-variable') * 100);
+    var plan = n('t-plan'), plannedProfit = plan * contribution - fixed;
+    set('o-contribution', rub(contribution / 100, 2));
+    set('o-plan-profit', rub(plannedProfit / 100, 2));
+    if (contribution <= 0) {
+      if (!fixed) {
+        set('o-units', '0 шт.', 'big');
+        set('o-threshold', rub(0));
+        set('o-sales', rub(0));
+      }
+      set('o-summary', contribution < 0
+        ? 'Каждая продажа увеличивает убыток на ' + rub(-contribution / 100, 2) + '.'
+        : 'Цена равна переменным расходам. Продажи не меняют результат.');
+      if (fixed) $('tool-error').textContent = 'Постоянные расходы не покрыть. Повысьте цену или снизьте переменные расходы.';
+      return;
+    }
+    var units = Math.ceil(fixed / contribution);
+    set('o-units', num(units) + ' шт.', 'big');
+    set('o-threshold', rub(fixed / contribution * price / 100, 2));
+    set('o-sales', rub(units * price / 100, 2));
+    set('o-summary', plan < units ? 'До безубыточности не хватает ' + num(units - plan) + ' шт.'
+      : 'Запас по плану — ' + num(plan - units) + ' шт. На столько можно сократить продажи без убытка.');
+    if (units > 0) {
+      set('o-boundary', 'При продаже ' + num(units - 1) + ' шт. результат составит '
+        + rub(((units - 1) * contribution - fixed) / 100, 2) + ', при ' + num(units) + ' шт. — '
+        + rub((units * contribution - fixed) / 100, 2) + '.');
+    } else set('o-boundary', 'Постоянных расходов нет. Первая продажа уже приносит прибыль.');
+  };
+
+  if (root.dataset.tool === 'breakeven' && location.hash === '#from-unit') {
+    var notice = $('from-unit');
+    notice.hidden = false;
+    try {
+      var unit = JSON.parse(sessionStorage.getItem('semrack-unit'));
+      sessionStorage.removeItem('semrack-unit');
+      if (unit && Number.isFinite(Number(unit.price)) && Number.isFinite(Number(unit.variable))) {
+        $('t-price').value = unit.price;
+        $('t-variable').value = unit.variable;
+        notice.textContent = 'Перенесены цена без НДС, себестоимость, комиссия, платежи, логистика и реклама. Хранение и прочие расходы добавьте по характеру затрат. Постоянные расходы и план оставлены для примера.';
+      }
+    } catch (e) { /* Оставляем видимым предупреждение об исходном примере. */ }
+  }
+
   var fn = TOOLS[root.getAttribute('data-tool')];
   if (!fn) return;
   function render() {
     var error = $('tool-error');
     error.textContent = '';
-    root.querySelectorAll('[id^="o-"]').forEach(function (el) { el.textContent = '—'; });
+    root.querySelectorAll('[id^="o-"]').forEach(function (el) {
+      el.textContent = el.hasAttribute('data-message') ? '' : '—';
+    });
     var invalid = Array.from(root.querySelectorAll('input[type="number"]')).filter(function (input) {
       var bad = input.value === '' || !input.validity.valid || !Number.isFinite(Number(input.value));
       if (bad) input.setAttribute('aria-invalid', 'true');

@@ -120,15 +120,36 @@
     $('c-commission').value = p.commission; $('c-acquiring').value = p.acquiring;
     $('c-logistics').value = p.logistics; $('c-back').value = p.back;
     $('c-buyout').value = p.buyout; $('c-storage').value = p.storage;
-    root.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mp === mp); });
+    root.querySelectorAll('button[data-mp]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mp === mp); });
     render();
   }
 
-  root.querySelectorAll('.tabs button').forEach(function (b) {
+  root.querySelectorAll('button[data-mp]').forEach(function (b) {
     b.addEventListener('click', function () { applyPreset(b.dataset.mp); });
   });
   $('c-tax').addEventListener('change', function () { $('c-taxrate').value = this.value === 'usn15' ? 15 : 6; render(); });
   root.addEventListener('input', render);
+
+  // Переносим только расходы, зависящие от продажи. Суммы не попадают в URL.
+  var transfer = $('to-breakeven');
+  if (transfer) transfer.addEventListener('click', function () {
+    render();
+    if ($('r-error').textContent) {
+      var field = root.querySelector('[aria-invalid="true"]') || $('c-buyout');
+      field.focus();
+      return;
+    }
+    var price = num('c-price'), s = read(), r = compute(price, s);
+    try {
+      sessionStorage.setItem('semrack-unit', JSON.stringify({
+        price: (price - r.vat).toFixed(2),
+        variable: (s.cost + r.fee + r.logi + r.ads).toFixed(2)
+      }));
+      location.assign('/tochka-bezubytochnosti/#from-unit');
+    } catch (e) {
+      $('r-error').textContent = 'Браузер запретил перенос. Откройте расчёт точки безубыточности и введите суммы вручную.';
+    }
+  });
 
   // восстановление прошлых значений на этой же странице
   var saved = null;
@@ -136,7 +157,7 @@
   if (saved && Object.prototype.hasOwnProperty.call(PRESETS, saved.mp) && (saved.mp === current || root.hasAttribute('data-any'))) {
     current = saved.mp || current;
     Object.keys(saved).forEach(function (k) { if ($(k)) $(k).value = saved[k]; });
-    root.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mp === current); });
+    root.querySelectorAll('button[data-mp]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mp === current); });
     render();
   } else applyPreset(current);
 })();

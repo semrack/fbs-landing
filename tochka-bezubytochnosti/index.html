@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор точки безубыточности онлайн в штуках и рублях</title>
+<meta name="description" content="Посчитайте, сколько товаров нужно продать, чтобы покрыть затраты. Калькулятор покажет порог выручки, прибыль по плану и запас продаж. Пример и формула.">
+<link rel="canonical" href="https://semrack.ru/tochka-bezubytochnosti/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Калькулятор селлера">
+<meta property="og:title" content="Калькулятор точки безубыточности онлайн в штуках и рублях">
+<meta property="og:description" content="Посчитайте, сколько товаров нужно продать, чтобы покрыть затраты. Калькулятор покажет порог выручки, прибыль по плану и запас продаж. Пример и формула.">
+<meta property="og:url" content="https://semrack.ru/tochka-bezubytochnosti/">
+<meta property="og:image" content="https://semrack.ru/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/tochka-bezubytochnosti/#page", "url": "https://semrack.ru/tochka-bezubytochnosti/", "name": "Калькулятор точки безубыточности онлайн в штуках и рублях", "description": "Посчитайте, сколько товаров нужно продать, чтобы покрыть затраты. Калькулятор покажет порог выручки, прибыль по плану и запас продаж. Пример и формула.", "inLanguage": "ru", "dateModified": "2026-12-26", "datePublished": "2026-12-26", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://semrack.ru/"}, {"@type": "ListItem", "position": 2, "name": "Точка безубыточности", "item": "https://semrack.ru/tochka-bezubytochnosti/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Почему калькулятор округляет количество вверх?", "acceptedAnswer": {"@type": "Answer", "text": "Дробное значение показывает математический порог. При продаже целых товаров меньшее количество ещё не покроет все расходы."}}, {"@type": "Question", "name": "Что делать, если цена ниже переменных расходов?", "acceptedAnswer": {"@type": "Answer", "text": "Каждая дополнительная продажа увеличивает убыток. Для покрытия положительных постоянных затрат нужен положительный вклад на единицу."}}, {"@type": "Question", "name": "Можно ли считать без постоянных расходов?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Если постоянных затрат нет, нулевой объём даёт нулевой результат. При положительном вкладе уже первая продажа приносит прибыль."}}, {"@type": "Question", "name": "Как рассчитать прибыль по плану?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте план продаж на вклад одной проданной штуки и вычтите постоянные расходы за тот же период."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор точки безубыточности", "url": "https://semrack.ru/tochka-bezubytochnosti/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
+<script src="/assets/consent.js?v=2" defer></script>
+</head>
+<body>
+<header class="hdr"><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"></i>Калькулятор селлера</a><nav class="nav" aria-label="Разделы"><a href="/">Калькулятор</a><a href="/wildberries/">Wildberries</a><a href="/ozon/">Ozon</a><a href="/yandex-market/">Яндекс Маркет</a><a href="/avito/">Авито</a><a href="/nalogi/">Налоги</a><a href="/o-proekte/">О проекте</a></nav></div></header>
+<main><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <span>Точка безубыточности</span></nav>
+<section class="hero"><h1>Калькулятор точки безубыточности</h1>
+<p class="lead">Узнайте, сколько товаров нужно продать за месяц, чтобы покрыть расходы, и какую прибыль даст ваш план.</p>
+<p class="upd">Обновлено 26 декабря 2026 · <a href="#method">Как считаем</a></p>
+</section>
+<section class="calc period" id="tool" data-tool="breakeven" aria-label="Калькулятор точки безубыточности">
+<form class="panel" onsubmit="return false">
+<p id="from-unit" class="note" hidden>Не удалось получить данные товара. Поля заполнены для примера.</p>
+<fieldset><legend>За одну проданную штуку</legend>
+<div class="grid">
+<div><label for="t-price">Цена без НДС</label><div class="inp"><input id="t-price" type="number" inputmode="decimal" step="0.01" min="0" max="9999999999" required value="1500"><span>₽</span></div></div>
+<div><label for="t-variable">Переменные расходы</label><div class="inp"><input id="t-variable" type="number" inputmode="decimal" step="0.01" min="0" max="9999999999" required value="900"><span>₽</span></div></div>
+</div><p class="hint">Включите закупку, упаковку, комиссию, доставку и другие расходы, которые зависят от продаж.</p></fieldset>
+<fieldset><legend>За месяц</legend><div class="grid">
+<div><label for="t-fixed">Постоянные расходы</label><div class="inp"><input id="t-fixed" type="number" inputmode="decimal" step="0.01" min="0" max="9999999999" required value="100000"><span>₽</span></div></div>
+<div><label for="t-plan">План продаж</label><div class="inp"><input id="t-plan" type="number" inputmode="numeric" step="1" min="0" max="1000000" required value="200"><span>шт.</span></div></div>
+</div><p class="hint">Учитывайте выкупленные товары. Для расчёта без плана укажите 0 в поле продаж.</p></fieldset>
+<p class="calc-error" id="tool-error" role="status"></p>
+<noscript>Для расчёта включите JavaScript. Формулы и примеры доступны ниже.</noscript>
+</form>
+<div class="panel res" aria-live="polite">
+<div class="upd">Минимум продаж за месяц</div><div class="big" id="o-units">—</div>
+<div class="kpis">
+<div class="kpi"><b id="o-contribution">—</b><span>вклад одной продажи</span></div>
+<div class="kpi"><b id="o-threshold">—</b><span>порог выручки по формуле</span></div>
+<div class="kpi"><b id="o-sales">—</b><span>выручка при минимуме целых штук</span></div>
+<div class="kpi"><b id="o-plan-profit">—</b><span>прибыль или убыток по плану</span></div>
+</div>
+<p class="summary" id="o-summary" data-message></p><p id="o-boundary" data-message class="note"></p>
+</div></section>
+<article class="content narrow">
+<div class="answer"><strong>Пример расчёта</strong>При постоянных расходах 100 000 ₽ в месяц и вкладе 600 ₽ с единицы нужно продать минимум 167 штук. При 166 продажах ещё останется убыток 400 ₽.</div>
+<section class="blk"><h2 id="method">Как рассчитать точку безубыточности?</h2>
+<p>Точка безубыточности — объём продаж, при котором выручка покрывает расходы. Сначала найдите вклад одной продажи в покрытие постоянных затрат. Его также называют маржинальным доходом на единицу.</p>
+<div class="formula">Вклад = Цена − Переменные расходы на штуку<br>Порог в штуках = Постоянные расходы ÷ Вклад<br>Порог выручки = Порог в штуках до округления × Цена</div>
+<p>Для штучного товара округлите количество вверх. Порог выручки по формуле и деньги, которые вы получите за целое число товаров, могут отличаться.</p>
+<p class="note">Основа расчёта — <a href="https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point/calculate">методика U.S. Small Business Administration</a>.</p></section>
+<section class="blk"><h2>Пример расчёта в штуках и рублях</h2>
+<p>Магазин продаёт товар за 1 500 ₽. На каждую продажу уходит 900 ₽, на аренду и оклады за месяц — 100 000 ₽. Вклад одной продажи равен 600 ₽. Делим 100 000 на 600 и получаем 166,67 штуки. Порог выручки до округления составляет 250 000 ₽.</p>
+<div class="tblwrap"><table>
+<tr><th>Продано</th><th>Выручка</th><th>Результат за месяц</th></tr>
+<tr><td>166 шт.</td><td>249 000 ₽</td><td>−400 ₽</td></tr>
+<tr><td>167 шт.</td><td>250 500 ₽</td><td>200 ₽</td></tr>
+<tr><td>200 шт.</td><td>300 000 ₽</td><td>20 000 ₽</td></tr>
+</table></div>
+<p>План в 200 штук даёт запас в 33 продажи. Если продать на 34 штуки меньше плана, возникнет убыток. Оцените долю прибыли в выручке в <a href="/rentabelnost-prodazh/">калькуляторе рентабельности продаж</a>.</p></section>
+<section class="blk"><h2>Что включить в расходы продавца маркетплейса?</h2>
+<ul><li>К постоянным отнесите аренду, фиксированную часть зарплаты и подписки, если они не меняются в пределах плана.</li>
+<li>В переменные включите <a href="/sebestoimost/">себестоимость единицы</a>, сборку, комиссию, платежи и доставку с учётом <a href="/vykup/">невыкупов</a>. Распределите расходы на рекламу и хранение по тому же принципу.</li>
+<li>Перенести расчёт на одну продажу можно из форм <a href="/wildberries/">Wildberries</a>, <a href="/ozon/">Ozon</a> и <a href="/yandex-market/">Яндекс Маркета</a>. Проверьте, чтобы один расход не попал в обе группы.</li></ul>
+<p>Модель предполагает неизменные цену и расходы на штуку. Результат учитывает только введённые затраты. Перенос использует цену без НДС и не добавляет УСН. Если меняется тариф или появляется новый склад, пересчитайте сценарий. Для подбора цены используйте <a href="/#price">расчёт цены без убытка</a>.</p></section>
+<section class="blk faq"><h2 id="faq">Частые вопросы</h2>
+<details><summary>Почему калькулятор округляет количество вверх?</summary><p>Дробное значение показывает математический порог. При продаже целых товаров меньшее количество ещё не покроет все расходы.</p></details>
+<details><summary>Что делать, если цена ниже переменных расходов?</summary><p>Каждая дополнительная продажа увеличивает убыток. Для покрытия положительных постоянных затрат нужен положительный вклад на единицу.</p></details>
+<details><summary>Можно ли считать без постоянных расходов?</summary><p>Да. Если постоянных затрат нет, нулевой объём даёт нулевой результат. При положительном вкладе уже первая продажа приносит прибыль.</p></details>
+<details><summary>Как рассчитать прибыль по плану?</summary><p>Умножьте план продаж на вклад одной проданной штуки и вычтите постоянные расходы за тот же период.</p></details>
+</section></article></div></main>
+<footer class="ftr"><div class="wrap"><div>© 2026 Калькулятор селлера. Расчёты справочные и не заменяют тарифы маркетплейсов и консультацию бухгалтера.</div>
+<div><a href="/wildberries/logistika/">Логистика WB</a> · <a href="/vykup/">Процент выкупа</a> · <a href="/nacenka-i-marzha/">Наценка и маржа</a> · <a href="/fbo-ili-fbs/">FBO или FBS</a> · <a href="/sebestoimost/">Себестоимость</a> · <a href="/drr/">ДРР</a> · <a href="/nds-kalkulyator/">Калькулятор НДС</a> · <a href="/oborachivaemost/">Оборачиваемость</a> · <a href="/o-proekte/">О проекте и методика</a> · <a href="/politika/">Политика конфиденциальности</a> · <a href="#" data-cookie-settings>Настройки cookie</a></div></div></footer>
+<script src="/assets/tools.js?v=5" defer></script>
+</body>
+</html>

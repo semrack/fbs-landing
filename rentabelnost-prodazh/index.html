@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор рентабельности продаж (ROS) онлайн — формула и пример</title>
+<meta name="description" content="Рассчитайте рентабельность продаж по чистой, операционной или валовой прибыли. Узнайте, сколько остаётся с рубля выручки и какой прибыли не хватает до цели.">
+<link rel="canonical" href="https://semrack.ru/rentabelnost-prodazh/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Калькулятор селлера">
+<meta property="og:title" content="Калькулятор рентабельности продаж (ROS) онлайн — формула и пример">
+<meta property="og:description" content="Рассчитайте рентабельность продаж по чистой, операционной или валовой прибыли. Узнайте, сколько остаётся с рубля выручки и какой прибыли не хватает до цели.">
+<meta property="og:url" content="https://semrack.ru/rentabelnost-prodazh/">
+<meta property="og:image" content="https://semrack.ru/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/rentabelnost-prodazh/#page", "url": "https://semrack.ru/rentabelnost-prodazh/", "name": "Калькулятор рентабельности продаж (ROS) онлайн — формула и пример", "description": "Рассчитайте рентабельность продаж по чистой, операционной или валовой прибыли. Узнайте, сколько остаётся с рубля выручки и какой прибыли не хватает до цели.", "inLanguage": "ru", "dateModified": "2026-12-26", "datePublished": "2026-12-26", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://semrack.ru/"}, {"@type": "ListItem", "position": 2, "name": "Рентабельность продаж", "item": "https://semrack.ru/rentabelnost-prodazh/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли рассчитать рентабельность при убытке?", "acceptedAnswer": {"@type": "Answer", "text": "Да. При выручке 500 000 ₽ и убытке 25 000 ₽ результат равен −5%. С каждого рубля выручки компания теряет 5 копеек."}}, {"@type": "Question", "name": "Что делать при нулевой выручке?", "acceptedAnswer": {"@type": "Answer", "text": "Делить на ноль нельзя. За такой период можно показать сумму прибыли или убытка в рублях, а процент останется неопределённым."}}, {"@type": "Question", "name": "Чем рентабельность продаж отличается от наценки?", "acceptedAnswer": {"@type": "Answer", "text": "Для рентабельности прибыль делят на выручку. Для наценки разницу между ценой и себестоимостью делят на себестоимость."}}, {"@type": "Question", "name": "Какая рентабельность продаж считается хорошей?", "acceptedAnswer": {"@type": "Answer", "text": "Единого норматива для всех товаров нет. Сравнивайте результат с собственным планом и сопоставимыми периодами при одинаковом составе расходов."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор рентабельности продаж", "url": "https://semrack.ru/rentabelnost-prodazh/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
+<script src="/assets/consent.js?v=2" defer></script>
+</head>
+<body>
+<header class="hdr"><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"></i>Калькулятор селлера</a><nav class="nav" aria-label="Разделы"><a href="/">Калькулятор</a><a href="/wildberries/">Wildberries</a><a href="/ozon/">Ozon</a><a href="/yandex-market/">Яндекс Маркет</a><a href="/avito/">Авито</a><a href="/nalogi/">Налоги</a><a href="/o-proekte/">О проекте</a></nav></div></header>
+<main><div class="wrap">
+<nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <span>Рентабельность продаж</span></nav>
+<section class="hero"><h1>Калькулятор рентабельности продаж</h1>
+<p class="lead">Разделите прибыль на выручку за тот же период и умножьте на 100%. Узнайте, сколько прибыли не хватает до цели.</p>
+<p class="upd">Обновлено 26 декабря 2026 · <a href="#method">Как считаем</a></p>
+</section>
+<section class="calc period" id="tool" data-tool="profitability" aria-label="Калькулятор рентабельности продаж">
+<form class="panel" onsubmit="return false">
+<fieldset><legend>За один период</legend>
+<label for="t-kind">Какую прибыль берём</label>
+<div class="inp"><select id="t-kind">
+<option value="net">Чистая прибыль</option>
+<option value="operating">Операционная прибыль</option>
+<option value="gross">Валовая прибыль</option>
+</select></div>
+<p class="note" id="o-kind" data-message></p>
+<div class="grid">
+<div><label for="t-revenue">Выручка без НДС</label><div class="inp"><input id="t-revenue" type="number" inputmode="decimal" step="0.01" min="0" max="9999999999" required value="500000"><span>₽</span></div></div>
+<div><label for="t-profit">Прибыль или убыток</label><div class="inp"><input id="t-profit" type="number" inputmode="decimal" step="0.01" min="-9999999999" max="9999999999" required value="60000"><span>₽</span></div></div>
+</div><p class="hint">Убыток вводите со знаком минус. Укажите сумму выбранного вида прибыли из своего отчёта.</p></fieldset>
+<fieldset><legend>Цель при той же выручке</legend>
+<div><label for="t-goal">Желаемая рентабельность</label><div class="inp"><input id="t-goal" type="number" inputmode="decimal" step="0.01" min="0" max="100" required value="15"><span>%</span></div></div>
+</fieldset>
+<p class="calc-error" id="tool-error" role="status"></p>
+<noscript>Для расчёта включите JavaScript. Формулы и примеры доступны ниже.</noscript>
+</form>
+<div class="panel res" aria-live="polite">
+<div class="upd" id="o-metric">Рентабельность продаж</div><div class="big" id="o-rate">—</div>
+<div class="kpis">
+<div class="kpi"><b id="o-per-ruble">—</b><span>с каждого рубля выручки</span></div>
+<div class="kpi"><b id="o-points">—</b><span>отклонение от цели</span></div>
+<div class="kpi"><b id="o-target">—</b><span>целевая прибыль</span></div>
+<div class="kpi"><b id="o-difference">—</b><span id="o-direction" data-message></span></div>
+</div>
+<p class="summary" id="o-summary" data-message></p>
+</div></section>
+<article class="content narrow">
+<div class="answer"><strong>Пример расчёта</strong>При выручке 500 000 ₽ и чистой прибыли 60 000 ₽ рентабельность продаж по чистой прибыли равна 12%. Из каждого рубля выручки у компании остаётся 12 копеек.</div>
+<section class="blk"><h2 id="method">Как рассчитать рентабельность продаж в процентах?</h2>
+<p>Для расчёта возьмите один и тот же период и один состав продаж. Если выручка относится ко всему магазину, прибыль тоже нужна по всему магазину. Для расчёта по товару сначала распределите общие расходы.</p>
+<div class="formula">Рентабельность продаж = Прибыль ÷ Выручка × 100%<br>Целевая прибыль = Выручка × Цель в процентах ÷ 100</div>
+<p>Переключатель уточняет, какую сумму брать из отчёта. Если поменяли вид прибыли, обновите и саму сумму. Одинаковая формула даёт разные показатели в зависимости от учтённых расходов.</p></section>
+<section class="blk"><h2>Какую прибыль использовать для ROS?</h2>
+<p>Для оценки основной деятельности часто берут операционную прибыль. Чтобы увидеть, сколько осталось после всех расходов и налогов, выберите чистую. Сравнивайте периоды по одному показателю.</p>
+<div class="tblwrap"><table>
+<tr><th>Вид прибыли</th><th>При выручке 500 000 ₽</th><th>Доля</th></tr>
+<tr><td>Валовая</td><td>200 000 ₽</td><td>40%</td></tr>
+<tr><td>Операционная</td><td>90 000 ₽</td><td>18%</td></tr>
+<tr><td>Чистая</td><td>60 000 ₽</td><td>12%</td></tr>
+</table></div>
+<p>Для цели 15% по чистой прибыли нужно оставить 75 000 ₽. Разница с текущим результатом составляет 15 000 ₽, или 3 процентных пункта рентабельности. Проверьте, как на результат влияют <a href="/drr/">расходы на рекламу</a> и <a href="/sebestoimost/">себестоимость товара</a>.</p>
+<p class="note">О видах прибыли и формулах — <a href="https://corporatefinanceinstitute.com/resources/accounting/profit-margin/">Corporate Finance Institute</a>.</p></section>
+<section class="blk"><h2>Пример расчёта для продавца маркетплейса</h2>
+<p>Покупатели выкупили товаров на 500 000 ₽ без НДС. Площадка удержала 80 000 ₽ за услуги и перечислила 420 000 ₽. В знаменателе остаются 500 000 ₽. Если взять выплату, при тех же 60 000 ₽ прибыли получится 14,29% вместо 12%.</p>
+<p>Для одной сделки посчитайте <a href="/nacenka-i-marzha/">маржу и наценку</a>. Если нужно узнать минимальный объём продаж для покрытия аренды и зарплат, откройте <a href="/tochka-bezubytochnosti/">калькулятор точки безубыточности</a>.</p></section>
+<section class="blk faq"><h2 id="faq">Частые вопросы</h2>
+<details><summary>Можно ли рассчитать рентабельность при убытке?</summary><p>Да. При выручке 500 000 ₽ и убытке 25 000 ₽ результат равен −5%. С каждого рубля выручки компания теряет 5 копеек.</p></details>
+<details><summary>Что делать при нулевой выручке?</summary><p>Делить на ноль нельзя. За такой период можно показать сумму прибыли или убытка в рублях, а процент останется неопределённым.</p></details>
+<details><summary>Чем рентабельность продаж отличается от наценки?</summary><p>Для рентабельности прибыль делят на выручку. Для наценки разницу между ценой и себестоимостью делят на себестоимость.</p></details>
+<details><summary>Какая рентабельность продаж считается хорошей?</summary><p>Единого норматива для всех товаров нет. Сравнивайте результат с собственным планом и сопоставимыми периодами при одинаковом составе расходов.</p></details>
+</section></article></div></main>
+<footer class="ftr"><div class="wrap"><div>© 2026 Калькулятор селлера. Расчёты справочные и не заменяют тарифы маркетплейсов и консультацию бухгалтера.</div>
+<div><a href="/wildberries/logistika/">Логистика WB</a> · <a href="/vykup/">Процент выкупа</a> · <a href="/nacenka-i-marzha/">Наценка и маржа</a> · <a href="/fbo-ili-fbs/">FBO или FBS</a> · <a href="/sebestoimost/">Себестоимость</a> · <a href="/drr/">ДРР</a> · <a href="/nds-kalkulyator/">Калькулятор НДС</a> · <a href="/oborachivaemost/">Оборачиваемость</a> · <a href="/o-proekte/">О проекте и методика</a> · <a href="/politika/">Политика конфиденциальности</a> · <a href="#" data-cookie-settings>Настройки cookie</a></div></div></footer>
+<script src="/assets/tools.js?v=5" defer></script>
+</body>
+</html>
