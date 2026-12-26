@@ -59,17 +59,6 @@
       }).join('');
       $('o-table').innerHTML = '<tr><th>Выкуп</th><th>Логистика на продажу</th><th>К тарифу</th></tr>' + rows;
     },
-    // Наценка и маржа
-    'markup': function () {
-      var c = n('t-cost'), p = n('t-price');
-      set('o-markup', c > 0 ? pct((p - c) / c * 100) : '—', 'big');
-      set('o-margin', p > 0 ? pct((p - c) / p * 100) : '—');
-      set('o-gross', rub(p - c));
-      var m = n('t-target-markup');
-      set('o-price-markup', rub(c * (1 + m / 100)));
-      var g = n('t-target-margin');
-      set('o-price-margin', g < 100 ? rub(c / (1 - g / 100)) : 'маржа должна быть меньше 100%');
-    },
     // FBO или FBS
     'fbo-fbs': function () {
       var P = n('t-price'), C = n('t-cost'), b = n('t-buyout') / 100, q = n('t-qty');
@@ -101,60 +90,148 @@
     if (good === 0) $('tool-error').textContent = 'Нет годных единиц: себестоимость годного товара не определена.';
     set('o-markup', n('t-buy') > 0 ? pct((unit / n('t-buy') - 1) * 100) : '—');
   };
-  // ДРР
-  TOOLS['drr'] = function () {
-    var ads = n('t-ads'), rev = n('t-rev');
-    if (rev <= 0) $('tool-error').textContent = 'При нулевой выручке ДРР не определён.';
-    set('o-drr', rev > 0 ? pct(ads / rev * 100) : '—', 'big');
-    var P = n('t-price'), pre = n('t-pre');
-    var maxDrr = P > 0 ? pre / P * 100 : NaN;
-    set('o-max', pct(maxDrr));
-    var cur = rev > 0 ? ads / rev * 100 : NaN;
-    set('o-left', isFinite(cur) && isFinite(maxDrr) ? rub(pre - P * cur / 100) : '—');
-    set('o-verdict', !isFinite(cur) || !isFinite(maxDrr) ? '' : cur < maxDrr ? 'После рекламы остаётся прибыль' : cur === maxDrr ? 'Прибыль после рекламы равна нулю' : 'Расходы на рекламу превышают прибыль до рекламы');
-  };
-  // НДС
-  TOOLS['vat'] = function () {
-    var s = n('t-sum'), r = n('t-rate'), mode = $('t-mode').value;
-    var vat, net, gross;
-    if (mode === 'out') { vat = s * r / (100 + r); net = s - vat; gross = s; }
-    else { vat = s * r / 100; net = s; gross = s + vat; }
-    set('o-vat', rub(vat, 2), 'big');
-    set('o-net', rub(net, 2));
-    set('o-gross', rub(gross, 2));
-  };
-  // Оборачиваемость
-  TOOLS['turnover'] = function () {
-    var stock = n('t-stock'), sold = n('t-sold'), days = n('t-days');
-    if (days <= 0) { $('tool-error').textContent = 'Период должен быть больше нуля дней.'; return; }
-    if (stock <= 0 && sold > 0) {
-      $('tool-error').textContent = 'Проверьте средний остаток за период продаж.';
-      return;
+  // В поле суммы вводятся рубли, в вычислениях используем копейки.
+  function ratio(x, y) {
+    return y ? (100 * x / y).toLocaleString('ru-RU', {maximumFractionDigits: 2}) + '%' : '—';
+  }
+  var mode = root.querySelector('[data-choice][aria-pressed="true"]');
+  function selectMode(button) {
+    mode = button;
+    root.querySelectorAll('[data-choice]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+    });
+    root.querySelectorAll('[data-view]').forEach(function (block) {
+      block.hidden = !block.dataset.view.split(' ').includes(mode.dataset.choice);
+      block.querySelectorAll('input,select').forEach(function (input) {
+        input.disabled = block.hidden;
+      });
+    });
+  }
+  if (mode) {
+    selectMode(mode);
+    root.querySelectorAll('[data-choice]').forEach(function (b) {
+      b.addEventListener('click', function () { selectMode(b); render(); });
+    });
+  }
+
+  TOOLS.markup = function () {
+    var cost = cents('t-cost'), price = cents('t-price');
+    var target = mode.dataset.choice;
+    if (target !== 'actual') {
+      if (!cost) {
+        set('tool-error', 'Для подбора цены укажите себестоимость больше нуля. При нулевой себестоимости любая положительная цена даёт 100% маржи.');
+        return;
+      }
+      // Округление вверх сохраняет запрошенную доходность даже при дробной цене.
+      price = target === 'margin'
+        ? Math.ceil(cost * 10000 / (10000 - cents('t-target-margin')))
+        : Math.ceil(cost * (10000 + cents('t-target-markup')) / 10000);
     }
-    if (sold === 0) $('tool-error').textContent = 'Без продаж срок оборота не определён.';
-    var perDay = sold / days;
-    var d = perDay > 0 ? stock / perDay : NaN;
-    set('o-days', isFinite(d) ? num(d, 1) + ' дн.' : '—', 'big');
-    set('o-times', stock > 0 ? num(sold / stock, 2) + ' раза' : '—');
-    set('o-perday', num(perDay, 1) + ' шт/день');
-    set('o-store', isFinite(d) ? rub(n('t-store') * d, 2) : '—');
+    set('o-result', target === 'actual' ? ratio(price - cost, price) : cash(price));
+    set('o-margin', ratio(price - cost, price));
+    set('o-markup', ratio(price - cost, cost));
+    set('o-gross', cash(price - cost));
+    set('o-summary', !price && !cost ? 'При нулевой цене и себестоимости оба процента не определены.'
+      : !price ? 'При нулевой цене маржа в процентах не определена.'
+      : !cost ? 'При нулевой себестоимости наценка в процентах не определена.'
+      : price < cost ? 'Цена ниже себестоимости на ' + cash(cost - price) + '.'
+      : target !== 'actual' ? 'Это минимальная цена с точностью до копейки для заданного процента.'
+      : 'Из каждых 100 ₽ выручки на себестоимость приходится ' + cash(10000 * cost / price) + '.');
   };
 
-  // Авито: комиссия Авито Доставки, продвижение, тариф
-  TOOLS['avito'] = function () {
-    var P = n('t-price'), C = n('t-cost'), sales = n('t-sales');
-    if (sales <= 0) { $('tool-error').textContent = 'Для распределения расходов укажите число продаж больше нуля.'; return; }
-    var fee = Math.max(P * n('t-fee') / 100, n('t-min'));
-    var promo = n('t-promo') / sales, tariff = n('t-tariff') / sales;
-    var other = n('t-ship') + n('t-pack');
-    var tax = P * n('t-tax') / 100;
-    var profit = P - C - fee - promo - tariff - other - tax;
-    set('o-profit', rub(profit, 2), 'big ' + (profit >= 0 ? 'pos' : 'neg'));
-    set('o-margin', P > 0 ? pct(profit / P * 100) : '—');
-    set('o-fee', rub(fee, 2) + (P > 0 ? ' · ' + pct(fee / P * 100) : ''));
-    set('o-promo', rub(promo + tariff));
-    set('o-month', rub(profit * sales));
+  TOOLS.drr = function () {
+    var plan = mode.dataset.choice === 'plan';
+    var revenue = cents(plan ? 't-plan' : 't-rev');
+    if (!revenue) {
+      set('tool-error', 'Для расчёта ДРР укажите выручку больше нуля.');
+      return;
+    }
+    var price = cents('t-price'), pre = cents('t-pre');
+    // Бюджет округляется вниз, чтобы не превысить заданную долю.
+    var budget = plan ? Math.floor(revenue * cents('t-target') / 10000) : cents('t-ads');
+    var limit = Math.floor(revenue * pre / price);
+    var left = (pre * revenue - price * budget) / revenue;
+    set('o-result', plan ? cash(budget) : ratio(budget, revenue));
+    set('o-max', ratio(pre, price));
+    set('o-limit', cash(limit));
+    set('o-left', cash(left));
+    set('o-ad-unit', cash(price * budget / revenue));
+    set('o-verdict', left === 0 ? 'При таком расходе прибыль равна нулю.'
+      : budget > limit ? 'Расходы выше порога окупаемости на ' + cash(budget - limit) + ' за период.'
+      : 'До порога окупаемости остаётся ' + cash(limit - budget) + ' рекламного бюджета за период.');
   };
+
+  TOOLS.vat = function () {
+    var sum = cents('t-sum'), rate = n('t-rate');
+    var included = Math.round(sum * rate / (100 + rate));
+    var added = Math.round(sum * rate / 100);
+    set('o-vat', cash(included));
+    set('o-net', cash(sum - included));
+    set('o-added', cash(added));
+    set('o-gross', cash(sum + added));
+    set('o-from', cash(sum) + ' × ' + rate + ' / ' + (100 + rate));
+    set('o-on', cash(sum) + ' × ' + rate + ' / 100');
+  };
+
+
+  TOOLS.turnover = function () {
+    var sold = n('t-sold'), days = n('t-days');
+    set('o-perday', num(sold / days, 2) + ' шт/день');
+    if (!sold) {
+      set('tool-error', 'Без продаж за период нельзя оценить срок оборота и дату закупки.');
+      return;
+    }
+    if (mode.dataset.choice !== 'supply') {
+      var stock = mode.dataset.choice === 'average' ? n('t-stock') : (n('t-start') + n('t-end')) / 2;
+      if (!stock) {
+        set('tool-error', 'Для оценки оборота нужен положительный средний остаток.');
+        return;
+      }
+      var duration = stock * days / sold;
+      set('o-days', num(duration, 2) + ' дн.');
+      set('o-average', num(stock, 2) + ' шт.');
+      set('o-times', num(sold / stock, 2));
+      set('o-store', rub(n('t-store') * duration, 2));
+      return;
+    }
+    var now = n('t-now'), lead = n('t-lead'), buffer = n('t-buffer'), cover = n('t-cover');
+    var wait = Math.max(0, Math.floor(now * days / sold) - lead - buffer);
+    var date = new Date();
+    date.setDate(date.getDate() + wait);
+    var shortage = Math.max(0, Math.ceil(sold * lead / days) - now);
+    // Если запаса не хватит до поставки, считаем остаток нулевым.
+    var remainder = Math.max(0, now * days - (wait + lead) * sold);
+    var buy = Math.max(0, Math.ceil(((cover + buffer) * sold - remainder) / days));
+    set('o-date', date.toLocaleDateString('ru-RU'));
+    set('o-order', num(buy) + ' шт.');
+    set('o-reorder', num(Math.ceil(sold * (lead + buffer) / days)) + ' шт.');
+    set('o-cover', num(now * days / sold, 2) + ' дн.');
+    set('o-warning', shortage ? 'Закажите сегодня. До поставки может не хватить ' + num(shortage) + ' шт. Проверьте возможность ускоренной доставки.'
+      : wait === 0 ? 'Пора заказать товар сегодня. Проверьте, хватит ли страхового запаса.'
+      : (wait === 1 ? 'Закажите завтра.' : 'До заказа осталось ' + num(wait) + ' дн.') + ' Дата указана по времени вашего устройства.');
+  };
+
+  TOOLS.avito = function () {
+    var price = cents('t-price'), sales = n('t-sales');
+    var fee = mode.dataset.choice === 'fixed' ? cents('t-fixed')
+      : Math.max(Math.round(price * cents('t-fee') / 10000), cents('t-min'));
+    var tax = Math.round(price * cents('t-tax') / 10000);
+    var shipping = cents('t-ship') + cents('t-pack');
+    var monthly = cents('t-promo') + cents('t-tariff') + cents('t-returns');
+    var profit = (price - cents('t-cost') - fee - shipping - tax) * sales - monthly;
+    set('o-profit', cash(profit / sales), 'big ' + (profit >= 0 ? 'pos' : 'neg'));
+    set('o-margin', ratio(profit, price * sales));
+    set('o-fee', cash(fee) + (price ? ' · ' + ratio(fee, price) : ''));
+    set('o-month', cash(profit));
+    set('o-payout', cash(price - fee));
+    set('o-promo', cash(cents('t-promo') / sales));
+    set('o-tariff', cash(cents('t-tariff') / sales));
+    set('o-returns', cash(cents('t-returns') / sales));
+    set('o-ship', cash(shipping));
+    set('o-tax', cash(tax));
+    set('o-cost', cash(cents('t-cost')));
+  };
+
 
   // Рентабельность за период. Прибыль может быть отрицательной.
   TOOLS['profitability'] = function () {

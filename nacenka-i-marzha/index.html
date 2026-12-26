@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Наценка, маржа и рентабельность: калькулятор и формулы</title>
-<meta name="description" content="Чем отличаются наценка, маржа и рентабельность продаж. Сравните три формулы на одном товаре и рассчитайте цену для нужной маржи.">
+<meta name="description" content="Сравните наценку, валовую маржу и рентабельность продаж. Рассчитайте проценты по цене товара или подберите цену под нужную маржу и наценку.">
 <link rel="canonical" href="https://semrack.ru/nacenka-i-marzha/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Калькулятор селлера">
 <meta property="og:title" content="Наценка, маржа и рентабельность: калькулятор и формулы">
-<meta property="og:description" content="Чем отличаются наценка, маржа и рентабельность продаж. Сравните три формулы на одном товаре и рассчитайте цену для нужной маржи.">
+<meta property="og:description" content="Сравните наценку, валовую маржу и рентабельность продаж. Рассчитайте проценты по цене товара или подберите цену под нужную маржу и наценку.">
 <meta property="og:url" content="https://semrack.ru/nacenka-i-marzha/">
 <meta property="og:image" content="https://semrack.ru/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/nacenka-i-marzha/#page", "url": "https://semrack.ru/nacenka-i-marzha/", "name": "Наценка, маржа и рентабельность: калькулятор и формулы", "description": "Чем отличаются наценка, маржа и рентабельность продаж. Сравните три формулы на одном товаре и рассчитайте цену для нужной маржи.", "inLanguage": "ru", "dateModified": "2026-12-26", "datePublished": "2026-11-18", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
+<link rel="stylesheet" href="/assets/style.css?v=5">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://semrack.ru/nacenka-i-marzha/#page", "url": "https://semrack.ru/nacenka-i-marzha/", "name": "Наценка, маржа и рентабельность: калькулятор и формулы", "description": "Сравните наценку, валовую маржу и рентабельность продаж. Рассчитайте проценты по цене товара или подберите цену под нужную маржу и наценку.", "inLanguage": "ru", "dateModified": "2026-12-26", "datePublished": "2026-11-18", "isPartOf": {"@type": "WebSite", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}, "publisher": {"@type": "Organization", "name": "Калькулятор селлера", "url": "https://semrack.ru/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://semrack.ru/"}, {"@type": "ListItem", "position": 2, "name": "Наценка и маржа", "item": "https://semrack.ru/nacenka-i-marzha/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать рентабельность продаж?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите чистую прибыль на выручку и умножьте на 100%. В отличие от маржи, здесь учитываются все расходы: комиссии, логистика, реклама и налоги."}}, {"@type": "Question", "name": "Как из наценки получить маржу?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите наценку на 100% плюс наценку. Наценка 50% — это маржа 50 ÷ 150 = 33,3%."}}, {"@type": "Question", "name": "Может ли маржа быть больше 100%?", "acceptedAnswer": {"@type": "Answer", "text": "При положительной цене и нулевой себестоимости валовая маржа равна 100%. При положительной себестоимости она ниже 100%."}}, {"@type": "Question", "name": "Что считать себестоимостью для маркетплейса?", "acceptedAnswer": {"@type": "Answer", "text": "Закупку товара, доставку до вашего склада или склада маркетплейса, упаковку, маркировку и фулфилмент. Комиссии и логистику маркетплейса учитывают отдельно."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Калькулятор наценки и маржи", "url": "https://semrack.ru/nacenka-i-marzha/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
@@ -27,21 +27,38 @@
 <header class="hdr"><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"></i>Калькулятор селлера</a><nav class="nav" aria-label="Разделы"><a href="/">Калькулятор</a><a href="/wildberries/">Wildberries</a><a href="/ozon/">Ozon</a><a href="/yandex-market/">Яндекс Маркет</a><a href="/avito/">Авито</a><a href="/nalogi/">Налоги</a><a href="/o-proekte/">О проекте</a></nav></div></header>
 <main>
 <div class="wrap"><nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <span>Наценка и маржа</span></nav>
-<section class="hero"><h1>Калькулятор наценки и маржи</h1><p class="lead">Посчитайте наценку и маржу, переведите одно в другое и найдите цену для нужного процента.</p>
+<section class="hero"><h1>Калькулятор наценки и маржи</h1><p class="lead">Введите себестоимость и цену продажи или узнайте, по какой цене продавать товар для нужной маржи или наценки.</p>
 <p class="upd">Обновлено 26 декабря 2026 · <a href="/o-proekte/">Методика расчёта</a></p><div class="answer"><strong>Коротко</strong>При себестоимости 500 ₽ и цене 1000 ₽ наценка равна 100%, валовая маржа — 50%. Если после всех расходов остаётся 150 ₽, рентабельность продаж по чистой прибыли составит 15%.</div></section>
-<section class="calc" id="tool" data-tool="markup" aria-label="Калькулятор"><form class="panel" onsubmit="return false">
-<fieldset><legend>Товар</legend><div class="grid">
-<div><label for="t-cost">Себестоимость</label><div class="inp"><input id="t-cost" type="number" inputmode="decimal" step="any" min="0" required value="500"><span>₽</span></div></div><div><label for="t-price">Цена продажи</label><div class="inp"><input id="t-price" type="number" inputmode="decimal" step="any" min="0" required value="1000"><span>₽</span></div></div>
+<section class="calc period" id="tool" data-tool="markup" aria-label="Калькулятор">
+<form class="panel" onsubmit="return false">
+<div class="tabs" role="group" aria-label="Режим расчёта">
+<button type="button" aria-pressed="true" data-choice="actual">По цене</button>
+<button type="button" aria-pressed="false" data-choice="margin">По марже</button>
+<button type="button" aria-pressed="false" data-choice="markup">По наценке</button>
+</div>
+<fieldset><legend>За единицу товара</legend><div class="grid">
+<div><label for="t-cost">Себестоимость</label><div class="inp"><input id="t-cost" type="number" inputmode="decimal" step="0.01" min="0" max="999999999" required value="500"><span>₽</span></div></div>
+<div data-view="actual"><label for="t-price">Цена продажи</label><div class="inp"><input id="t-price" type="number" inputmode="decimal" step="0.01" min="0" max="999999999" required value="1000"><span>₽</span></div></div>
+<div data-view="margin"><label for="t-target-margin">Целевая маржа</label><div class="inp"><input id="t-target-margin" type="number" inputmode="decimal" step="0.01" min="0" max="99.99" required value="30"><span>%</span></div><p class="hint">От 0 до 99,99%</p></div>
+<div data-view="markup"><label for="t-target-markup">Целевая наценка</label><div class="inp"><input id="t-target-markup" type="number" inputmode="decimal" step="0.01" min="0" max="1000000" required value="30"><span>%</span></div><p class="hint">От себестоимости</p></div>
 </div></fieldset>
-<fieldset><legend>Обратный расчёт</legend><div class="grid">
-<div><label for="t-target-markup">Нужная наценка</label><div class="inp"><input id="t-target-markup" type="number" inputmode="decimal" step="any" min="0" required value="100"><span>%</span></div></div><div><label for="t-target-margin">Нужная маржа</label><div class="inp"><input id="t-target-margin" type="number" inputmode="decimal" step="any" min="0" required value="30"><span>%</span></div></div>
-</div></fieldset></form>
+<p class="note"><span data-view="actual">Укажите цену и себестоимость на одной основе, например без НДС.</span><span data-view="margin markup">Если в себестоимости нет НДС, цена также будет без него.</span> <a href="/sebestoimost/">Рассчитать себестоимость</a></p>
+<p class="calc-error" id="tool-error" role="status"></p>
+</form>
 <div class="panel res" aria-live="polite">
-<div class="upd">Наценка</div><div class="big" id="o-markup">—</div>
-<div class="kpis"><div class="kpi"><b id="o-margin">—</b><span>маржа</span></div><div class="kpi"><b id="o-gross">—</b><span>разница цены и себестоимости</span></div><div class="kpi"><b id="o-price-markup">—</b><span>цена для нужной наценки</span></div><div class="kpi"><b id="o-price-margin">—</b><span>цена для нужной маржи</span></div></div>
-<p class="note">Здесь маржа — валовая: без комиссий маркетплейса, логистики и налогов. Чистую прибыль считает <a href="/">калькулятор юнит-экономики</a>.</p></div><p class="calc-error" id="tool-error" role="status"></p><noscript>Для расчёта включите JavaScript. Формулы доступны ниже.</noscript></section>
+<div class="upd"><span data-view="actual">Валовая маржа</span><span data-view="margin markup">Минимальная цена продажи</span></div><div class="big" id="o-result">—</div>
+<div class="line-item"><span>Валовая прибыль</span><b id="o-gross">—</b></div>
+<div class="line-item"><span>Наценка</span><b id="o-markup">—</b></div>
+<div data-view="margin markup">
+<div class="line-item"><span>Валовая маржа</span><b id="o-margin">—</b></div>
+</div>
+<p class="summary" data-message id="o-summary"></p>
+<p class="note">Комиссии, реклама и налоги здесь не учтены. <a href="/">Посчитать чистую прибыль</a></p>
+</div>
+<noscript>Для расчёта включите JavaScript. Формулы доступны ниже.</noscript>
+</section>
 <article class="content narrow"><section class="blk"><h2>Чем наценка отличается от маржи?</h2>
-<p>Обе показывают разницу между ценой и себестоимостью, но в процентах от разного:</p>
+<p>Обе показывают разницу между ценой и себестоимостью, но у них разная база для расчёта.</p>
 <div class="formula">Наценка = (Цена − Себестоимость) ÷ Себестоимость × 100%<br>Маржа = (Цена − Себестоимость) ÷ Цена × 100%</div>
 <p style="margin-top:1em">Товар за 500 ₽ продаёте за 1000 ₽: наценка 100%, а маржа 50%. Наценка может быть сколько угодно большой, при положительной себестоимости маржа меньше 100%.</p></section><section class="blk"><h2>Таблица перевода наценки в маржу</h2>
 <div class="tblwrap"><table>
@@ -62,11 +79,15 @@
 <tr><td>Валовая маржа</td><td>500 ÷ 1000 × 100%</td><td>50%</td></tr>
 <tr><td>Рентабельность продаж по чистой прибыли</td><td>150 ÷ 1000 × 100%</td><td>15%</td></tr>
 </table></div>
-<p>Если реклама подорожает на 50 ₽, прибыль снизится до 100 ₽, а рентабельность — до 10%. Наценка сохранится на уровне 100%. Посчитайте <a href="/rentabelnost-prodazh/">рентабельность продаж за месяц</a>. Проверьте <a href="/drr/">долю расходов на рекламу</a> и <a href="/">цену для целевой маржи</a>.</p></section><section class="blk"><h2>Расчёт цены продажи</h2><p><a href="/#price">Как рассчитать цену товара без убытка и с целевой маржой</a> с учётом комиссии, логистики, рекламы и налогов.</p></section><section class="blk faq"><h2 id="faq">Частые вопросы</h2><details><summary>Как посчитать рентабельность продаж?</summary><p>Разделите чистую прибыль на выручку и умножьте на 100%. В отличие от маржи, здесь учитываются все расходы: комиссии, логистика, реклама и налоги.</p></details><details><summary>Как из наценки получить маржу?</summary><p>Разделите наценку на 100% плюс наценку. Наценка 50% — это маржа 50 ÷ 150 = 33,3%.</p></details><details><summary>Может ли маржа быть больше 100%?</summary><p>При положительной цене и нулевой себестоимости валовая маржа равна 100%. При положительной себестоимости она ниже 100%.</p></details><details><summary>Что считать себестоимостью для маркетплейса?</summary><p>Закупку товара, доставку до вашего склада или склада маркетплейса, упаковку, маркировку и фулфилмент. Комиссии и логистику маркетплейса учитывают отдельно.</p></details></section></article>
+<p>Если реклама подорожает на 50 ₽, прибыль снизится до 100 ₽, а рентабельность — до 10%. Наценка сохранится на уровне 100%. Посчитайте <a href="/rentabelnost-prodazh/">рентабельность продаж за месяц</a>. Проверьте <a href="/drr/">долю расходов на рекламу</a> и <a href="/">цену для целевой маржи</a>.</p></section><section class="blk"><h2>Расчёт цены продажи</h2><p><a href="/#price">Как рассчитать цену товара без убытка и с целевой маржой</a> с учётом комиссии, логистики, рекламы и налогов.</p></section><section class="blk"><h2>Как подобрать цену для маржи 30%</h2>
+<p>При себестоимости 500 ₽ на товар приходится 70% цены. Разделите 500 ₽ на 0,7 и округлите вверх до копейки. Получится 714,29 ₽. Если вместо этого задать наценку 30%, цена составит 650 ₽, а валовая маржа всего 23,08%.</p>
+<div class="formula">Цена по марже = Себестоимость ÷ (1 − Маржа в % ÷ 100)<br>Цена по наценке = Себестоимость × (1 + Наценка в % ÷ 100)</div>
+<p class="src">Формулы наценки и валовой маржи приведены в <a href="https://export.business.gov.au/pricing-costs-and-finance/set-your-export-pricing" rel="nofollow">руководстве Austrade по ценообразованию</a> (англ.).</p></section>
+<section class="blk faq"><h2 id="faq">Частые вопросы</h2><details><summary>Как посчитать рентабельность продаж?</summary><p>Разделите чистую прибыль на выручку и умножьте на 100%. В отличие от маржи, здесь учитываются все расходы: комиссии, логистика, реклама и налоги.</p></details><details><summary>Как из наценки получить маржу?</summary><p>Разделите наценку на 100% плюс наценку. Наценка 50% — это маржа 50 ÷ 150 = 33,3%.</p></details><details><summary>Может ли маржа быть больше 100%?</summary><p>При положительной цене и нулевой себестоимости валовая маржа равна 100%. При положительной себестоимости она ниже 100%.</p></details><details><summary>Что считать себестоимостью для маркетплейса?</summary><p>Закупку товара, доставку до вашего склада или склада маркетплейса, упаковку, маркировку и фулфилмент. Комиссии и логистику маркетплейса учитывают отдельно.</p></details></section></article>
 </div>
 </main>
 <footer class="ftr"><div class="wrap"><div>© 2026 Калькулятор селлера. Расчёты справочные и не заменяют тарифы маркетплейсов и консультацию бухгалтера.</div>
 <div><a href="/wildberries/logistika/">Логистика WB</a> · <a href="/vykup/">Процент выкупа</a> · <a href="/nacenka-i-marzha/">Наценка и маржа</a> · <a href="/fbo-ili-fbs/">FBO или FBS</a> · <a href="/sebestoimost/">Себестоимость</a> · <a href="/drr/">ДРР</a> · <a href="/nds-kalkulyator/">Калькулятор НДС</a> · <a href="/oborachivaemost/">Оборачиваемость</a> · <a href="/o-proekte/">О проекте и методика</a> · <a href="/politika/">Политика конфиденциальности</a> · <a href="#" data-cookie-settings>Настройки cookie</a></div></div></footer>
-<script src="/assets/tools.js?v=4" defer></script>
+<script src="/assets/tools.js?v=8" defer></script>
 </body>
 </html>
