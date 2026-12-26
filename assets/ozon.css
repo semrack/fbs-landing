@@ -1,0 +1,54 @@
+.oz .panel,.oz fieldset,.oz .grid>div,.oz .pair>div,.oz .kpi,.oz .dimensions>div{min-width:0}
+.oz .res{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.oz .res .note:last-child{margin-bottom:0}
+.oz .hero{padding-top:18px}
+.oz .calc{margin-top:12px}
+.oz .oz-info,.oz .oz-diff{padding:10px 14px;background:var(--tint);border-radius:10px;font-size:15px;margin:12px 0}
+.oz #from-logistics,.oz #method,.oz #product{scroll-margin-top:120px}
+.oz .oz-compare,.oz .oz-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.oz .oz-compare>div{background:white;border-radius:12px;padding:12px}
+.oz .oz-compare b{display:block;font-size:clamp(18px,2.1vw,25px)}
+.oz .oz-compare span{font-size:14px;color:var(--muted)}
+.oz .oz-links{margin:16px 0}
+.oz .oz-links a,.oz .oz-send{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 6px;border:0;text-align:center;text-decoration:none}
+.oz .oz-links a{background:var(--tint)}
+.oz .oz-links a:hover{background:#e2dcff}
+.oz .oz-send{background:var(--accent);color:white;cursor:pointer;width:100%}
+.oz .oz-send:hover{background:var(--accent-d)}
+.oz .oz-send:disabled{opacity:.55;cursor:default}
+.oz .pair{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.oz .pair>span{font-weight:600}
+.oz .pair label{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.oz .pair input,.oz .dimensions input{font-size:16px;padding:9px 5px 9px 9px;appearance:textfield;-moz-appearance:textfield}
+.oz .pair input::-webkit-inner-spin-button,.oz .dimensions input::-webkit-inner-spin-button{appearance:none}
+.oz .pair .inp span,.oz .dimensions .inp span{padding:0 7px 0 0}
+.oz .headings{color:var(--accent);margin-top:14px}
+.oz fieldset+fieldset{margin-top:16px}
+.oz .dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.oz .toggle{display:flex;align-items:center;gap:9px;margin:12px 0;cursor:pointer}
+.oz .toggle input{height:18px;width:18px;flex-shrink:0;accent-color:var(--accent)}
+.oz .grid{align-items:end}
+.oz .inp+label{margin-top:8px}
+.oz .legend span{text-align:right}
+.oz .legend em:before{flex:none}
+.oz .target{margin-bottom:15px}
+.oz .kpi b{line-height:1.35}
+.oz .kpi span{display:block;line-height:1.4;margin-top:4px}
+.oz .res:has(.oz-compare){position:static}
+.oz h2,.oz h1{overflow-wrap:anywhere}
+.oz .note:empty,.oz .calc-error:empty{display:none}
+@media(max-width:540px){
+ .oz .panel{padding:14px}
+ .oz .pair{grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:12px}
+ .oz .pair>span{grid-column:1/-1}
+ .oz .pair.headings{display:none}
+ .oz .pair label{position:static;clip-path:none;height:auto;width:auto;font-size:0;margin:0}
+ .oz .pair label:after{font-size:12px;color:var(--muted)}
+ .oz .pair>div:nth-child(2) label:after{content:"FBO"}
+ .oz .pair>div:nth-child(3) label:after{content:"FBS"}
+ .oz .dimensions{gap:5px}
+ .oz .oz-compare>div{padding:8px}
+ .oz .legend li{flex-wrap:wrap;gap:3px}
+ .oz .legend span{margin-left:auto}
+ .oz .inp select{font-size:16px}
+}
