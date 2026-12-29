@@ -94,6 +94,23 @@ def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s))
 
 
+RTB_HEAD = '''<!-- Yandex.RTB -->
+<script>window.yaContextCb=window.yaContextCb||[]</script>
+<script src="https://yandex.ru/ads/system/context.js" async></script>'''
+RTB_BLOCK = '''<aside aria-label="Реклама">
+<!-- Yandex.RTB R-A-20769321-1 -->
+<div id="yandex_rtb_R-A-20769321-1"></div>
+<script>
+window.yaContextCb.push(() => {
+    Ya.Context.AdvManager.render({
+        "blockId": "R-A-20769321-1",
+        "renderTo": "yandex_rtb_R-A-20769321-1"
+    })
+})
+</script>
+</aside>'''
+
+
 def page_html(p):
     url = SITE["base"] + p["path"]
     modified_iso = p.get("modified_iso", UPDATED_ISO)
@@ -150,6 +167,7 @@ def page_html(p):
 <head>
 <meta charset="utf-8">{bing}
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{RTB_HEAD if calc else ""}
 <title>{html.escape(p["title"])}</title>
 <meta name="description" content="{html.escape(p["description"], quote=True)}">
 <link rel="canonical" href="{url}">
@@ -174,6 +192,7 @@ def page_html(p):
 <section class="hero"><h1>{p["h1"]}</h1><p class="lead">{p["lead"]}</p>
 <p class="upd">Обновлено {modified_human} · <a href="/o-proekte/">Методика расчёта</a></p>{answer}</section>
 {calc}
+{RTB_BLOCK if calc else ""}
 <article class="content narrow">{blockify(p["body"])}{related}{faq}</article>
 </div>
 </main>
