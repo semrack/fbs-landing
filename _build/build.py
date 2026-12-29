@@ -143,11 +143,12 @@ def page_html(p):
         related = ('<section class="blk"><h2>Расчёт цены продажи</h2>'
                    '<p><a href="/#price">Как рассчитать цену товара без убытка и с целевой маржой</a> '
                    'с учётом комиссии, логистики, рекламы и налогов.</p></section>')
+    bing = '\n<meta name="msvalidate.01" content="9272F35B7E8722C6674E0DF166AB5BEF" />' if p["path"] == "/" else ""
     lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f'''<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{bing}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(p["title"])}</title>
 <meta name="description" content="{html.escape(p["description"], quote=True)}">
@@ -164,7 +165,7 @@ def page_html(p):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=3">
 {lds}
-<script src="/assets/consent.js?v=2" defer></script>
+<script src="/assets/consent.js?v=3" defer></script>
 </head>
 <body>
 <header class="hdr"><div class="wrap"><a class="logo" href="/"><i aria-hidden="true"></i>{SITE["name"]}</a><nav class="nav" aria-label="Разделы">{nav}</nav></div></header>

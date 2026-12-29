@@ -22,6 +22,63 @@
     /* /Yandex.Metrika counter */
   }
 
+  // Считаем действия с калькулятором, не передавая введённые значения и результаты.
+  function watchCalculator() {
+    var root = document.querySelector('section.calc');
+    if (!root || !root.querySelector('#r-error, #tool-error, #ship-error')) return;
+    var sent = new Set();
+    function goal(name) {
+      if (sent.has(name) || typeof window.ym !== 'function' || read() === 'no') return;
+      sent.add(name);
+      try { window.ym(114271586, 'reachGoal', name); } catch (e) { /* Сбой аналитики не мешает расчёту. */ }
+    }
+
+    // Пересчёт синхронный. Ждём окончания ввода, чтобы не считать промежуточные цифры.
+    var timer;
+    function result() {
+      clearTimeout(timer);
+      if (root.querySelector('#r-error, #tool-error, #ship-error').textContent.trim()) return;
+      var ready = Array.from(root.querySelectorAll('.big, #o-vat')).some(function (el) {
+        return !el.closest('[hidden]') && /[0-9]/.test(el.textContent);
+      });
+      if (ready) goal('calc_result');
+    }
+    root.addEventListener('input', function (e) {
+      if (!e.isTrusted || !e.target.matches('input, select')) return;
+      goal('calc_start');
+      clearTimeout(timer);
+      if (e.target.id === 'scheme') {
+        goal('calc_scheme');
+        return;
+      }
+      timer = setTimeout(result, 1000);
+    });
+    root.addEventListener('change', function (e) {
+      if (e.isTrusted && sent.has('calc_start') && e.target.matches('input, select') && e.target.id !== 'scheme') result();
+    });
+    // В фазе захвата aria-pressed ещё показывает выбор до нажатия.
+    root.addEventListener('click', function (e) {
+      if (!e.isTrusted) return;
+      var b = e.target.closest('button[data-scheme], button[data-mp], button[data-choice]');
+      if (!b || b.getAttribute('aria-pressed') !== 'false') return;
+      clearTimeout(timer);
+      goal('calc_start');
+      if (b.hasAttribute('data-scheme')) goal('calc_scheme');
+    }, true);
+
+    // На целевой странице учитываем и обычные ссылки, и успешные переносы расчётов.
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (!document.referrer || !nav || nav.type !== 'navigate') return;
+    var prev = new URL(document.referrer);
+    var paths = ['/', '/wildberries/', '/ozon/', '/yandex-market/', '/wildberries/logistika/',
+      '/ozon/logistika/', '/vykup/', '/nacenka-i-marzha/', '/fbo-ili-fbs/', '/sebestoimost/',
+      '/drr/', '/nds-kalkulyator/', '/oborachivaemost/', '/avito/', '/rentabelnost-prodazh/',
+      '/tochka-bezubytochnosti/', '/roi/', '/romi/'];
+    if (prev.origin === location.origin && prev.pathname !== location.pathname && paths.includes(prev.pathname)) {
+      goal('calc_next');
+    }
+  }
+
   function removeMetrikaCookies() {
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
@@ -60,6 +117,7 @@
 
   var c = read();
   if (c !== 'no') loadMetrika();
+  document.addEventListener('DOMContentLoaded', watchCalculator);
   if (c === null) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner); else banner();
   }
